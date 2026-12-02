@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plant Parts and Functions</title>
+<style>
+:root{
+  --bg:#f6f4ee; --card:#ffffff; --ink:#1f2430; --muted:#5d6475; --line:#d9d5ca;
+  --g:#2e8b57; --g-soft:#e1f3e8; --ok:#2e8b57; --ok-soft:#e1f3e8; --bad:#c0392b; --bad-soft:#f8e1de; --hl:#fff3b0;
+  --root:#8a5a2b; --stem:#3d8b3d; --leaf:#2f9e44; --flower:#d6336c; --fruit:#e8590c; --seed:#7c5a3a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:24px 16px 60px}
+.kicker{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font-size:38px;line-height:1.15;margin:4px 0 6px}
+.eq{color:var(--muted);font-size:19px;margin:0 0 6px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 4px}
+button{font:inherit;font-size:16px;font-weight:600;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer}
+button:hover{background:#f0eee8}
+button.primary{background:var(--ink);color:#fff}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:18px 0}
+section h2{margin:0 0 12px;font-size:24px;display:flex;align-items:center;gap:10px}
+.num{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;font-size:16px;flex:none}
+.help{color:var(--muted);font-size:16px;margin:0 0 10px}
+ul.notes{margin:0;padding-left:22px} ul.notes li{margin:8px 0}
+input.blank{font:inherit;font-weight:700;width:8.5em;max-width:100%;border:none;border-bottom:3px solid var(--ink);background:var(--hl);padding:0 6px;text-align:center;border-radius:4px 4px 0 0}
+input.blank.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+input.blank.bad{background:var(--bad-soft);border-color:var(--bad)}
+.label-wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center}
+.label-wrap svg{width:100%;height:auto;background:#f3f8ff;border-radius:14px;border:1px solid var(--line)}
+.labels{list-style:none;margin:0;padding:0}
+.labels li{display:flex;align-items:center;gap:10px;margin:10px 0}
+.badge{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:16px;flex:none}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.bank span{border:2px dashed var(--line);border-radius:8px;padding:2px 10px;font-weight:600;background:#faf9f5}
+.jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.job{border-radius:14px;padding:14px;border:2px solid;background:#fff}
+.job h3{margin:0 0 6px;font-size:22px}
+.job p{margin:0}
+.tagline{font-size:15px;color:var(--muted);margin-top:6px!important}
+.sortbank{display:flex;flex-wrap:wrap;gap:10px;min-height:64px;padding:12px;border:2px dashed var(--line);border-radius:12px;background:#faf9f5}
+.bins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.bin{border-radius:14px;border:3px solid;min-height:150px;padding:10px;display:flex;flex-direction:column;background:#fff}
+.bin h3{margin:2px 4px 8px;font-size:21px}
+.bin .drop{display:flex;flex-direction:column;gap:8px;flex:1}
+.bin.over,.sortbank.over{outline:4px solid var(--hl)}
+.bin.target{cursor:pointer;box-shadow:0 0 0 4px var(--hl)}
+.cardw{font-weight:600;font-size:17px;line-height:1.3;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:8px 12px;cursor:grab;user-select:none;touch-action:manipulation}
+.cardw.sel{background:var(--hl);transform:translateY(-2px);box-shadow:0 3px 0 var(--ink)}
+.cardw.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.cardw.bad{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.score{font-weight:700;font-size:20px;margin-left:6px}
+textarea{width:100%;min-height:90px;font:inherit;border:2px solid var(--line);border-radius:10px;padding:10px}
+.challenge{background:var(--hl);border-radius:12px;padding:12px 16px;font-weight:600}
+@media (max-width:760px){
+  h1{font-size:30px}
+  .label-wrap{grid-template-columns:1fr}
+  .jobs,.bins{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .jobs,.bins{grid-template-columns:1fr} }
+@media print{ body{background:#fff} .toolbar{display:none} section{break-inside:avoid} }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker">Week 16 · Tuesday · Science (Grades 3 and 4)</div>
+  <h1>Plant Parts and Functions</h1>
+  <p class="eq"><b>Essential question:</b> How does each part help a plant survive?</p>
+  <div class="toolbar">
+    <button class="primary" id="checkAll">Check my notes</button>
+    <button id="toggleAns">Teacher: show answers</button>
+    <button id="resetAll">Start over</button>
+  </div>
+</header>
+
+<section>
+  <h2><span class="num">1</span>Why do plants have parts?</h2>
+  <ul class="notes">
+    <li>Plants are living things. Each part has a <input class="blank" data-answer="job" aria-label="blank"> to do.</li>
+    <li>The parts work together to help the plant <input class="blank" data-answer="survive" aria-label="blank">, grow, and make new plants.</li>
+    <li>Plants need water, air, and <input class="blank" data-answer="sunlight" aria-label="blank"> to live.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Label the plant</h2>
+  <p class="help">Write the name of each numbered part. Use the word bank.</p>
+  <div class="label-wrap">
+    <svg viewBox="0 0 420 460" role="img" aria-label="Drawing of a plant with six numbered parts">
+      <!-- sky and soil -->
+      <rect x="0" y="300" width="420" height="160" fill="#c9a27a"/>
+      <rect x="0" y="296" width="420" height="8" fill="#7cb342"/>
+      <circle cx="370" cy="48" r="26" fill="#ffd43b"/>
+      <!-- roots -->
+      <g stroke="#8a5a2b" stroke-width="5" fill="none" stroke-linecap="round">
+        <path d="M200 300 C200 340 196 370 190 410"/>
+        <path d="M200 315 C180 335 160 350 140 380"/>
+        <path d="M200 315 C222 338 244 352 262 384"/>
+        <path d="M196 350 C176 362 166 380 160 410"/>
+        <path d="M200 345 C220 360 230 384 232 418"/>
+      </g>
+      <!-- stem -->
+      <path d="M200 300 C202 240 198 180 200 120" stroke="#3d8b3d" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <path d="M200 205 C230 196 258 186 282 170" stroke="#3d8b3d" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <!-- leaves -->
+      <ellipse cx="150" cy="235" rx="48" ry="18" fill="#2f9e44" transform="rotate(-25 150 235)"/>
+      <path d="M200 250 L112 255" stroke="#1e7a34" stroke-width="2" transform="rotate(-25 150 235)"/>
+      <ellipse cx="248" cy="262" rx="44" ry="16" fill="#2f9e44" transform="rotate(20 248 262)"/>
+      <ellipse cx="156" cy="168" rx="38" ry="14" fill="#2f9e44" transform="rotate(-30 156 168)"/>
+      <!-- flower -->
+      <g transform="translate(200 98)">
+        <circle cx="0" cy="-30" r="20" fill="#f783ac"/><circle cx="28" cy="-10" r="20" fill="#f783ac"/>
+        <circle cx="18" cy="24" r="20" fill="#f783ac"/><circle cx="-18" cy="24" r="20" fill="#f783ac"/>
+        <circle cx="-28" cy="-10" r="20" fill="#f783ac"/><circle cx="0" cy="0" r="16" fill="#fcc419"/>
+      </g>
+      <!-- fruit with seeds -->
+      <circle cx="294" cy="182" r="24" fill="#e8590c"/>
+      <path d="M288 158 C290 152 296 150 300 152" stroke="#3d8b3d" stroke-width="4" fill="none"/>
+      <!-- loose seed in soil -->
+      <ellipse cx="320" cy="330" rx="14" ry="9" fill="#7c5a3a"/>
+      <path d="M320 321 C324 312 330 308 336 306" stroke="#3d8b3d" stroke-width="3" fill="none"/>
+      <!-- leader lines + numbers -->
+      <g stroke="#1f2430" stroke-width="2">
+        <line x1="236" y1="72" x2="300" y2="60"/>
+        <line x1="182" y1="225" x2="70" y2="200"/>
+        <line x1="203" y1="285" x2="70" y2="290"/>
+        <line x1="150" y1="378" x2="60" y2="420"/>
+        <line x1="316" y1="186" x2="372" y2="200"/>
+        <line x1="332" y1="334" x2="380" y2="380"/>
+      </g>
+      <g font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="18" fill="#fff" text-anchor="middle">
+        <circle cx="314" cy="58" r="15" fill="#1f2430"/><text x="314" y="64">1</text>
+        <circle cx="56" cy="198" r="15" fill="#1f2430"/><text x="56" y="204">2</text>
+        <circle cx="56" cy="290" r="15" fill="#1f2430"/><text x="56" y="296">3</text>
+        <circle cx="46" cy="424" r="15" fill="#1f2430"/><text x="46" y="430">4</text>
+        <circle cx="386" cy="202" r="15" fill="#1f2430"/><text x="386" y="208">5</text>
+        <circle cx="392" cy="390" r="15" fill="#1f2430"/><text x="392" y="396">6</text>
+      </g>
+    </svg>
+    <div>
+      <ol class="labels">
+        <li><span class="badge">1</span><input class="blank" data-answer="flower" aria-label="part 1"></li>
+        <li><span class="badge">2</span><input class="blank" data-answer="leaf" data-alt="leaves" aria-label="part 2"></li>
+        <li><span class="badge">3</span><input class="blank" data-answer="stem" aria-label="part 3"></li>
+        <li><span class="badge">4</span><input class="blank" data-answer="roots" data-alt="root" aria-label="part 4"></li>
+        <li><span class="badge">5</span><input class="blank" data-answer="fruit" aria-label="part 5"></li>
+        <li><span class="badge">6</span><input class="blank" data-answer="seed" data-alt="seeds" aria-label="part 6"></li>
+      </ol>
+      <div class="bank" aria-label="word bank"><span>roots</span><span>stem</span><span>leaf</span><span>flower</span><span>fruit</span><span>seed</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>What does each part do?</h2>
+  <p class="help">Fill in the missing word for each job.</p>
+  <div class="jobs">
+    <div class="job" style="border-color:var(--root)"><h3 style="color:var(--root)">Roots</h3>
+      <p>Take in <input class="blank" data-answer="water" aria-label="blank"> from the soil and hold the plant in the <input class="blank" data-answer="ground" data-alt="soil" aria-label="blank">.</p></div>
+    <div class="job" style="border-color:var(--stem)"><h3 style="color:var(--stem)">Stem</h3>
+      <p>Carries water and food through the plant and holds the plant <input class="blank" data-answer="up" aria-label="blank">.</p></div>
+    <div class="job" style="border-color:var(--leaf)"><h3 style="color:var(--leaf)">Leaves</h3>
+      <p>Use sunlight, air, and water to make <input class="blank" data-answer="food" aria-label="blank"> for the plant.</p></div>
+    <div class="job" style="border-color:var(--flower)"><h3 style="color:var(--flower)">Flower</h3>
+      <p>Makes <input class="blank" data-answer="seeds" data-alt="seed" aria-label="blank">. Its bright colors attract bees and other insects.</p></div>
+    <div class="job" style="border-color:var(--fruit)"><h3 style="color:var(--fruit)">Fruit</h3>
+      <p>Grows from the flower and <input class="blank" data-answer="protects" aria-label="blank"> the seeds inside.</p></div>
+    <div class="job" style="border-color:var(--seed)"><h3 style="color:var(--seed)">Seed</h3>
+      <p>Can grow into a new <input class="blank" data-answer="plant" aria-label="blank">. This starts the life cycle again!</p></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Job sort</h2>
+  <p class="help">Drag each job to the part that does it, or tap a job and then tap the part. Press <b>Check</b> when you are done.</p>
+  <div class="sortbank" id="bank"></div>
+  <div class="bins" id="bins"></div>
+  <div class="toolbar">
+    <button class="primary" id="checkSort">Check</button>
+    <button id="shuffleSort">Shuffle and try again</button>
+    <span class="score" id="sortScore" aria-live="polite"></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Turn and talk</h2>
+  <p><b>Which part is the most important? Why?</b></p>
+  <textarea aria-label="your answer" placeholder="I think the ___ is the most important because ___."></textarea>
+  <p class="challenge" style="margin-top:14px">Challenge: What would happen to a plant with no roots? With no leaves?</p>
+</section>
+</main>
+
+<script>
+const PARTS = [
+  ["roots","Roots","var(--root)"],["stem","Stem","var(--stem)"],["leaf","Leaves","var(--leaf)"],
+  ["flower","Flower","var(--flower)"],["fruit","Fruit","var(--fruit)"],["seed","Seed","var(--seed)"]];
+const JOBS = [
+  ["roots","Takes in water from the soil"],["roots","Holds the plant in the ground"],
+  ["stem","Holds the plant up"],["stem","Carries water to the leaves"],
+  ["leaf","Makes food from sunlight"],["leaf","Takes in air"],
+  ["flower","Makes seeds"],["flower","Attracts bees with bright colors"],
+  ["fruit","Protects the seeds inside"],["fruit","Helps spread seeds when animals eat it"],
+  ["seed","Grows into a new plant"],["seed","Starts the life cycle again"]];
+const $ = s => document.querySelector(s);
+const norm = s => s.trim().toLowerCase().replace(/[^a-z]/g,"");
+
+// blanks
+document.querySelectorAll("input.blank").forEach(i=>i.addEventListener("input",()=>i.classList.remove("ok","bad")));
+const isRight = i => [i.dataset.answer, i.dataset.alt||""].filter(Boolean).map(norm).includes(norm(i.value));
+$("#checkAll").addEventListener("click",()=>document.querySelectorAll("input.blank").forEach(i=>{
+  if(!i.value.trim()){i.classList.remove("ok","bad");return;} const ok=isRight(i); i.classList.toggle("ok",ok); i.classList.toggle("bad",!ok);}));
+$("#toggleAns").addEventListener("click",e=>{
+  const on=!e.target.dataset.on; e.target.dataset.on=on?"1":""; e.target.textContent=on?"Teacher: hide answers":"Teacher: show answers";
+  document.querySelectorAll("input.blank").forEach(i=>{ if(on){i.dataset.prev=i.value;i.value=i.dataset.answer;i.classList.add("ok");i.classList.remove("bad");} else {i.value=i.dataset.prev||"";i.classList.remove("ok","bad");} });
+});
+
+// sort
+const bins={}; let selected=null;
+function select(c){ if(selected) selected.classList.remove("sel"); selected=(selected===c)?null:c; if(selected) selected.classList.add("sel"); document.querySelectorAll(".bin").forEach(b=>b.classList.toggle("target",!!selected)); }
+function place(c,box){ c.classList.remove("ok","bad"); box.append(c); $("#sortScore").textContent=""; select(null); }
+function wire(zone,box){
+  zone.addEventListener("dragover",e=>{e.preventDefault();zone.classList.add("over");});
+  zone.addEventListener("dragleave",()=>zone.classList.remove("over"));
+  zone.addEventListener("drop",e=>{e.preventDefault();zone.classList.remove("over");const c=document.getElementById(e.dataTransfer.getData("text/plain"));if(c)place(c,box);});
+  zone.addEventListener("click",e=>{ if(selected && !e.target.classList.contains("cardw")) place(selected,box); });
+}
+PARTS.forEach(([k,name,col])=>{
+  const bin=document.createElement("div"); bin.className="bin"; bin.dataset.bin=k; bin.style.borderColor=col;
+  const h=document.createElement("h3"); h.textContent=name; h.style.color=col;
+  const d=document.createElement("div"); d.className="drop"; bin.append(h,d); $("#bins").append(bin); bins[k]=d; wire(bin,d);
+});
+wire($("#bank"),$("#bank"));
+function buildSort(){
+  $("#bank").innerHTML=""; Object.values(bins).forEach(b=>b.innerHTML=""); $("#sortScore").textContent=""; selected=null;
+  document.querySelectorAll(".bin").forEach(b=>b.classList.remove("target"));
+  const a=JOBS.map((j,i)=>[...j,i]); for(let i=a.length-1;i>0;i--){const r=Math.floor(Math.random()*(i+1));[a[i],a[r]]=[a[r],a[i]];}
+  a.forEach(([k,t,i])=>{
+    const c=document.createElement("div"); c.className="cardw"; c.draggable=true; c.id="j"+i; c.dataset.key=k; c.textContent=t; c.tabIndex=0; c.setAttribute("role","button");
+    c.addEventListener("dragstart",e=>e.dataTransfer.setData("text/plain",c.id));
+    c.addEventListener("click",e=>{e.stopPropagation();select(c);});
+    c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(c);}});
+    $("#bank").append(c);
+  });
+}
+buildSort();
+$("#shuffleSort").addEventListener("click",buildSort);
+$("#checkSort").addEventListener("click",()=>{
+  let right=0; for(const k in bins) bins[k].querySelectorAll(".cardw").forEach(c=>{const ok=c.dataset.key===k;c.classList.toggle("ok",ok);c.classList.toggle("bad",!ok);if(ok)right++;});
+  const left=$("#bank").children.length;
+  $("#sortScore").textContent=right+" / "+JOBS.length+" correct"+(left?" ("+left+" still to sort)":"")+(right===JOBS.length?" 🎉":"");
+});
+$("#resetAll").addEventListener("click",()=>{
+  document.querySelectorAll("input.blank").forEach(i=>{i.value="";i.dataset.prev="";i.classList.remove("ok","bad");});
+  const t=$("#toggleAns"); t.dataset.on=""; t.textContent="Teacher: show answers";
+  document.querySelector("textarea").value=""; buildSort(); window.scrollTo({top:0,behavior:"smooth"});
+});
+</script>
+</body>
+</html>

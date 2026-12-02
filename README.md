@@ -1,0 +1,7 @@
+# Science Notes
+
+Interactive guided notes for Grades 3 and 4 science. Each page has fill-in notes, a teacher "show answers" switch, and a sort activity. Works on computers, tablets, and the smartboard.
+
+## Pages
+
+- [plant-parts/](plant-parts/index.html): Plant Parts and Functions (Week 16, Life Cycles, Traits and Structure unit; 4-LS1-1, 3-LS1-1)
