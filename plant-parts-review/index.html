@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plant Parts Review</title>
+<style>
+:root{
+  --bg:#f6f4ee; --card:#ffffff; --ink:#1f2430; --muted:#5d6475; --line:#d9d5ca;
+  --ok:#2e8b57; --ok-soft:#e1f3e8; --bad:#c0392b; --bad-soft:#f8e1de; --hl:#fff3b0;
+  --roots:#8a5a2b; --stem:#3d8b3d; --leaf:#2f9e44; --flower:#d6336c; --fruit:#e8590c; --seed:#7c5a3a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:24px 16px 60px}
+.kicker{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font-size:38px;line-height:1.15;margin:4px 0 6px}
+.eq{color:var(--muted);font-size:19px;margin:0}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:18px 0}
+section h2{margin:0 0 10px;font-size:24px;display:flex;align-items:center;gap:10px}
+.num{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;font-size:16px;flex:none}
+.help{color:var(--muted);font-size:16px;margin:0 0 12px}
+button{font:inherit;font-size:17px;font-weight:600;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer}
+button:hover{background:#f0eee8}
+button.primary{background:var(--ink);color:#fff}
+button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+button.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.explore{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+svg.plant{width:100%;height:auto;background:#eef6ff;border-radius:14px;border:1px solid var(--line)}
+svg.plant [data-part]{cursor:pointer;transition:opacity .2s, filter .2s}
+svg.plant.focus [data-part]{opacity:.28}
+svg.plant.focus [data-part].on{opacity:1;filter:drop-shadow(0 0 6px #ffe066) drop-shadow(0 0 2px #ffe066)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chips button{border-width:2px;font-size:16px;padding:6px 12px}
+.info{border:3px solid var(--line);border-radius:14px;padding:16px;min-height:220px}
+.info h3{margin:0 0 6px;font-size:30px}
+.info .job{font-size:20px;margin:0 0 10px}
+.info .fact{background:var(--hl);border-radius:10px;padding:10px 12px;font-size:17px;margin:0}
+.info .ex{color:var(--muted);font-size:16px;margin:10px 0 0}
+.mystery{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+.feedback{font-weight:700;font-size:20px;min-height:30px;margin-top:10px}
+.q{padding:14px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:none}
+.q .prompt{font-size:20px;margin-bottom:8px}
+.q .prompt b{color:var(--muted);margin-right:6px}
+.score{font-weight:800;font-size:22px}
+.tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:760px){ h1{font-size:30px} .explore,.mystery{grid-template-columns:1fr} }
+@media print{ body{background:#fff} button{display:none} section{break-inside:avoid} }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker">Week 17 · Monday · Science (Grades 3 and 4)</div>
+  <h1>Plant Parts Review</h1>
+  <p class="eq"><b>Essential question:</b> How does each part help a plant survive?</p>
+</header>
+
+<section>
+  <h2><span class="num">1</span>Explore the plant</h2>
+  <p class="help">Click a part of the plant, or a name below, to see its job.</p>
+  <div class="explore">
+    <svg class="plant" id="plantA" viewBox="0 0 420 460" role="img" aria-label="A plant. Click a part to learn about it."></svg>
+    <div>
+      <div class="chips" id="chips"></div>
+      <div class="info" id="info">
+        <h3>Pick a part!</h3>
+        <p class="job">Every part of a plant has a job. The parts work together to help the plant survive, grow, and make new plants.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Mystery part</h2>
+  <p class="help">One part of the plant is glowing. Which part is it?</p>
+  <div class="mystery">
+    <svg class="plant focus" id="plantB" viewBox="0 0 420 460" role="img" aria-label="A plant with one part glowing"></svg>
+    <div>
+      <div class="row" id="mysteryOpts"></div>
+      <div class="feedback" id="mysteryFb" aria-live="polite"></div>
+      <div class="row" style="margin-top:10px"><button class="primary" id="nextMystery">Next mystery part</button><span class="tag" id="mysteryCount"></span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Who am I?</h2>
+  <p class="help">Read the clue. Click the part that matches.</p>
+  <div id="riddles"></div>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Quick check</h2>
+  <p class="help">Answer on your own, then press Check.</p>
+  <div id="check"></div>
+  <div class="row" style="margin-top:12px">
+    <button class="primary" id="checkBtn">Check</button>
+    <button id="resetBtn">Try again</button>
+    <span class="score" id="checkScore" aria-live="polite"></span>
+  </div>
+</section>
+</main>
+
+<script>
+const PARTS = {
+  flower:{name:"Flower", color:"var(--flower)", job:"Makes seeds. Its bright colors and sweet smell attract bees and butterflies.",
+          fact:"Bees carry pollen from flower to flower. This is called pollination, and it helps the flower make seeds.", ex:"Examples: roses, sunflowers, apple blossoms."},
+  leaf:{name:"Leaves", color:"var(--leaf)", job:"Make food for the plant using sunlight, air, and water.",
+          fact:"Leaves are green because of a special material that captures sunlight. Leaves are like the plant's kitchen!", ex:"Examples: lettuce and spinach are leaves we eat."},
+  stem:{name:"Stem", color:"var(--stem)", job:"Holds the plant up and carries water and food between the roots and the leaves.",
+          fact:"A stem works like a straw. Water travels up through tiny tubes inside it.", ex:"Examples: celery and asparagus are stems we eat. A tree trunk is a big stem!"},
+  roots:{name:"Roots", color:"var(--roots)", job:"Take in water and nutrients from the soil and hold the plant in the ground.",
+          fact:"Some tree roots spread out wider than the tree is tall!", ex:"Examples: carrots, radishes, and beets are roots we eat."},
+  fruit:{name:"Fruit", color:"var(--fruit)", job:"Grows from the flower and protects the seeds inside. It helps seeds spread when animals eat it.",
+          fact:"A tomato, a pumpkin, and a cucumber are all fruits, because they hold seeds!", ex:"Examples: apples, oranges, peppers."},
+  seed:{name:"Seed", color:"var(--seed)", job:"Grows into a new plant. A tiny baby plant and its food are stored inside.",
+          fact:"A seed waits until it has water and warmth. Then it starts to grow. This is called germination.", ex:"Examples: beans, sunflower seeds, corn kernels."}
+};
+const ORDER = ["flower","leaf","stem","roots","fruit","seed"];
+
+const PLANT_SVG = `
+  <rect x="0" y="300" width="420" height="160" fill="#c9a27a"/>
+  <rect x="0" y="296" width="420" height="8" fill="#7cb342"/>
+  <circle cx="370" cy="48" r="26" fill="#ffd43b"/>
+  <g data-part="roots">
+    <rect x="120" y="300" width="160" height="130" fill="transparent"/>
+    <g stroke="#8a5a2b" stroke-width="6" fill="none" stroke-linecap="round">
+      <path d="M200 300 C200 340 196 370 190 410"/><path d="M200 315 C180 335 160 350 140 380"/>
+      <path d="M200 315 C222 338 244 352 262 384"/><path d="M196 350 C176 362 166 380 160 410"/>
+      <path d="M200 345 C220 360 230 384 232 418"/>
+    </g>
+    <g stroke="#a47148" stroke-width="2" fill="none"><path d="M140 380 L128 392"/><path d="M262 384 L276 394"/><path d="M190 410 L182 424"/></g>
+  </g>
+  <g data-part="stem">
+    <path d="M200 300 C202 240 198 180 200 120" stroke="transparent" stroke-width="26" fill="none"/>
+    <path d="M200 300 C202 240 198 180 200 120" stroke="#3d8b3d" stroke-width="11" fill="none" stroke-linecap="round"/>
+    <path d="M200 205 C230 196 258 186 282 170" stroke="#3d8b3d" stroke-width="6" fill="none" stroke-linecap="round"/>
+  </g>
+  <g data-part="leaf">
+    <g transform="rotate(-25 150 235)"><ellipse cx="150" cy="235" rx="50" ry="19" fill="#2f9e44"/><path d="M104 235 L198 235" stroke="#1e7a34" stroke-width="2"/></g>
+    <g transform="rotate(20 248 262)"><ellipse cx="248" cy="262" rx="46" ry="17" fill="#2f9e44"/><path d="M204 262 L292 262" stroke="#1e7a34" stroke-width="2"/></g>
+    <g transform="rotate(-30 156 168)"><ellipse cx="156" cy="168" rx="40" ry="15" fill="#2f9e44"/><path d="M118 168 L194 168" stroke="#1e7a34" stroke-width="2"/></g>
+  </g>
+  <g data-part="flower" transform="translate(200 98)">
+    <circle cx="0" cy="-30" r="20" fill="#f783ac"/><circle cx="28" cy="-10" r="20" fill="#f783ac"/>
+    <circle cx="18" cy="24" r="20" fill="#f783ac"/><circle cx="-18" cy="24" r="20" fill="#f783ac"/>
+    <circle cx="-28" cy="-10" r="20" fill="#f783ac"/><circle cx="0" cy="0" r="16" fill="#fcc419"/>
+    <circle cx="-5" cy="-4" r="2" fill="#e67700"/><circle cx="5" cy="3" r="2" fill="#e67700"/><circle cx="4" cy="-6" r="2" fill="#e67700"/>
+  </g>
+  <g data-part="fruit">
+    <circle cx="294" cy="184" r="25" fill="#e8590c"/>
+    <ellipse cx="286" cy="176" rx="7" ry="4" fill="#ff922b"/>
+    <path d="M288 160 C290 154 296 152 300 154" stroke="#3d8b3d" stroke-width="4" fill="none"/>
+  </g>
+  <g data-part="seed">
+    <circle cx="322" cy="330" r="26" fill="transparent"/>
+    <ellipse cx="322" cy="332" rx="15" ry="10" fill="#7c5a3a"/>
+    <path d="M314 330 C320 326 326 326 330 330" stroke="#a47148" stroke-width="2" fill="none"/>
+    <path d="M322 322 C326 313 332 309 338 307" stroke="#3d8b3d" stroke-width="3" fill="none"/>
+  </g>`;
+document.getElementById("plantA").innerHTML = PLANT_SVG;
+document.getElementById("plantB").innerHTML = PLANT_SVG;
+
+// 1. Explore
+const plantA = document.getElementById("plantA"), info = document.getElementById("info"), chips = document.getElementById("chips");
+function show(k){
+  const p = PARTS[k];
+  plantA.classList.add("focus");
+  plantA.querySelectorAll("[data-part]").forEach(g => g.classList.toggle("on", g.dataset.part === k));
+  chips.querySelectorAll("button").forEach(b => { const on = b.dataset.k === k; b.style.background = on ? p.color : "#fff"; b.style.color = on ? "#fff" : "var(--ink)"; b.style.borderColor = on ? p.color : "var(--ink)"; });
+  info.style.borderColor = p.color;
+  info.innerHTML = `<h3 style="color:${p.color}">${p.name}</h3><p class="job"><b>Job:</b> ${p.job}</p><p class="fact"><b>Did you know?</b> ${p.fact}</p><p class="ex">${p.ex}</p>`;
+}
+ORDER.forEach(k => { const b = document.createElement("button"); b.textContent = PARTS[k].name; b.dataset.k = k; b.onclick = () => show(k); chips.append(b); });
+plantA.querySelectorAll("[data-part]").forEach(g => g.addEventListener("click", () => show(g.dataset.part)));
+
+// 2. Mystery
+const plantB = document.getElementById("plantB"), mOpts = document.getElementById("mysteryOpts"), mFb = document.getElementById("mysteryFb");
+let bag = [], current = null, done = 0;
+function nextMystery(){
+  if (!bag.length) bag = [...ORDER].sort(() => Math.random() - .5);
+  current = bag.pop();
+  if (bag.length && bag[bag.length-1] === current) bag.unshift(bag.pop());
+  plantB.querySelectorAll("[data-part]").forEach(g => g.classList.toggle("on", g.dataset.part === current));
+  mFb.textContent = "";
+  mOpts.innerHTML = "";
+  ORDER.forEach(k => {
+    const b = document.createElement("button"); b.textContent = PARTS[k].name;
+    b.onclick = () => {
+      if (k === current){ b.className = "ok"; mFb.style.color = "var(--ok)"; mFb.textContent = "Yes! " + PARTS[k].name + ": " + PARTS[k].job; done++; document.getElementById("mysteryCount").textContent = done + " found"; mOpts.querySelectorAll("button").forEach(x => x.disabled = true); }
+      else { b.className = "bad"; mFb.style.color = "var(--bad)"; mFb.textContent = "Not quite. Look again!"; }
+    };
+    mOpts.append(b);
+  });
+}
+document.getElementById("nextMystery").onclick = nextMystery;
+nextMystery();
+
+// 3. Who am I?
+const RIDDLES = [
+  ["I am hidden under the soil. I drink up water and keep the plant from blowing away.", "roots"],
+  ["I am green and flat. I use sunlight to make food for the plant.", "leaf"],
+  ["I am colorful and I smell nice. Bees visit me, and I make seeds.", "flower"],
+  ["I stand tall and hold the plant up. Water travels up through me like a straw.", "stem"],
+  ["I am tiny, but I hold a baby plant inside. Give me water and warmth and I will grow!", "seed"],
+  ["I grow from the flower. I keep the seeds safe, and animals like to eat me.", "fruit"]
+];
+const riddles = document.getElementById("riddles");
+RIDDLES.forEach(([clue, ans], i) => {
+  const q = document.createElement("div"); q.className = "q";
+  q.innerHTML = `<div class="prompt"><b>${i+1}.</b>${clue}</div>`;
+  const row = document.createElement("div"); row.className = "row";
+  ORDER.forEach(k => { const b = document.createElement("button"); b.textContent = PARTS[k].name;
+    b.onclick = () => { if (k === ans){ row.querySelectorAll("button").forEach(x => x.classList.remove("bad")); b.classList.add("ok"); } else b.classList.add("bad"); };
+    row.append(b); });
+  q.append(row); riddles.append(q);
+});
+
+// 4. Quick check
+const CHECK = [
+  ["Which part makes food for the plant?", ["Roots","Leaves","Seed"], "Leaves"],
+  ["Which part takes in water from the soil?", ["Roots","Flower","Fruit"], "Roots"],
+  ["Which part protects the seeds?", ["Stem","Leaves","Fruit"], "Fruit"],
+  ["Which part holds the plant up?", ["Seed","Stem","Flower"], "Stem"],
+  ["Which part makes seeds?", ["Flower","Roots","Leaves"], "Flower"],
+  ["A carrot is which plant part?", ["Stem","Leaf","Root"], "Root"]
+];
+const check = document.getElementById("check");
+function buildCheck(){
+  check.innerHTML = ""; document.getElementById("checkScore").textContent = "";
+  CHECK.forEach(([q, opts, ans], i) => {
+    const d = document.createElement("div"); d.className = "q"; d.dataset.ans = ans;
+    d.innerHTML = `<div class="prompt"><b>${i+1}.</b>${q}</div>`;
+    const row = document.createElement("div"); row.className = "row";
+    opts.forEach(o => { const b = document.createElement("button"); b.textContent = o;
+      b.onclick = () => { row.querySelectorAll("button").forEach(x => { x.classList.remove("sel"); x.style.background = ""; x.style.color = ""; x.className = ""; }); b.dataset.sel = "1"; row.querySelectorAll("button").forEach(x => { if (x !== b) delete x.dataset.sel; }); b.style.background = "var(--hl)"; };
+      row.append(b); });
+    d.append(row); check.append(d);
+  });
+}
+buildCheck();
+document.getElementById("checkBtn").onclick = () => {
+  let right = 0, answered = 0;
+  check.querySelectorAll(".q").forEach(d => {
+    const sel = d.querySelector("button[data-sel]");
+    if (!sel) return; answered++;
+    sel.style.background = "";
+    if (sel.textContent === d.dataset.ans){ sel.className = "ok"; right++; } else { sel.className = "bad"; }
+  });
+  const left = CHECK.length - answered;
+  document.getElementById("checkScore").textContent = right + " / " + CHECK.length + " correct" + (left ? " (" + left + " not answered)" : "") + (right === CHECK.length ? " 🎉" : "");
+};
+document.getElementById("resetBtn").onclick = buildCheck;
+</script>
+</body>
+</html>
