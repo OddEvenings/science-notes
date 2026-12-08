@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Plants Grow: The Plant Life Cycle</title>
+<style>
+:root{
+  --bg:#f6f4ee; --card:#ffffff; --ink:#1f2430; --muted:#5d6475; --line:#d9d5ca; --hl:#fff3b0;
+  --ok:#2e8b57; --ok-soft:#e1f3e8; --bad:#c0392b; --bad-soft:#f8e1de;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 50px}
+.kicker{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font-size:36px;line-height:1.15;margin:4px 0 4px}
+.eq{color:var(--muted);font-size:19px;margin:0 0 12px}
+button{font:inherit;font-size:17px;font-weight:600;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer}
+button:hover{background:#f0eee8}
+button.primary{background:var(--ink);color:#fff}
+button:disabled{opacity:.4;cursor:default}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px}
+.steps button{font-size:14px;padding:6px 10px;border-radius:999px;border-width:2px}
+.steps button.on{background:#2f9e44;border-color:#2f9e44;color:#fff}
+.steps button.done{background:#e1f3e8;border-color:#2f9e44}
+.stage{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;align-items:start}
+.scene{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+svg#scene{width:100%;height:auto;display:block}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.panel .snum{font-weight:700;color:#2f9e44;font-size:15px;letter-spacing:.05em;text-transform:uppercase}
+.panel h2{margin:2px 0 8px;font-size:32px;line-height:1.1}
+.panel p.lead{font-size:19px;margin:0 0 10px}
+.panel ul{margin:0 0 12px;padding-left:22px}
+.panel li{margin:6px 0}
+.word{background:#e3ecfb;border-radius:10px;padding:8px 12px;margin:10px 0;font-size:17px}
+.word b{color:#2f6fdb}
+.dyk{background:var(--hl);border-radius:10px;padding:8px 12px;font-size:16px}
+.think{border-left:5px solid #d9622b;padding:6px 12px;margin-top:12px;font-weight:600;font-size:17px}
+.nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.needs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 2px}
+.need{border:2px solid var(--line);border-radius:999px;padding:3px 12px;font-size:15px;font-weight:600;color:var(--muted);background:#fff;transition:all .3s}
+.need.on{border-color:#2f6fdb;background:#e3ecfb;color:#1f4fa8}
+.whatif{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.whatif h3{margin:0 0 8px;font-size:22px}
+.whatif .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.whatif .msg{margin-top:10px;font-size:18px;min-height:28px}
+.whatif button.on{background:#d9622b;border-color:#d9622b;color:#fff}
+.cyclemap{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.cyclemap h3{margin:0 0 6px;font-size:22px}
+svg#wheel{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
+#wheel g.node{cursor:pointer}
+#wheel g.node circle{transition:fill .3s, stroke .3s}
+#wheel g.node.on circle{fill:#2f9e44;stroke:#1f6f30}
+#wheel g.node.on text{fill:#fff}
+/* scene animation */
+#scene .fade{transition:opacity .9s ease}
+#scene .grow{transition:transform 1.2s cubic-bezier(.2,.8,.2,1), opacity .9s ease;transform-box:fill-box}
+#scene .hide{opacity:0}
+#sun-rays{transform-origin:110px 80px;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.drop{animation:fall 1.1s linear infinite}
+@keyframes fall{0%{transform:translateY(-30px);opacity:0}15%{opacity:1}100%{transform:translateY(210px);opacity:0}}
+.soak{animation:soak 1.8s ease-in-out infinite}
+@keyframes soak{0%{opacity:0;transform:translate(0,0)}30%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+#bee{offset-path:path("M 470 150 C 560 90, 640 170, 600 230 C 560 290, 470 250, 470 190 C 470 130, 380 110, 330 160 C 290 200, 360 250, 400 210 C 430 180, 420 150, 470 150 Z");animation:fly 7s linear infinite;offset-rotate:auto}
+@keyframes fly{to{offset-distance:100%}}
+.pollen{animation:pop 1.6s ease-in-out infinite}
+@keyframes pop{0%,100%{opacity:.2;transform:translateY(0)}50%{opacity:1;transform:translateY(-6px)}}
+.drift{animation:drift 5s ease-in-out infinite}
+@keyframes drift{0%{transform:translate(0,0);opacity:0}10%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(40deg);opacity:0}}
+.windline{stroke-dasharray:30 18;animation:dash 1.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-48}}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+#scene.dry #plant-leaves path,#scene.dry #seedling-leaves path{fill:#b5a15a}
+#scene.dry #plant{transform:rotate(7deg) translate(14px,4px)!important}
+#scene.dry #seedling{transform:rotate(14deg)!important}
+#scene.dark #beams{opacity:0!important}
+#scene.dark #sky{fill:#4b5563}
+#scene.dark #sun{opacity:.08}
+#scene.dark #plant-leaves path,#scene.dark #seedling-leaves path,#scene.dark #stem,#scene.dark #seedling-stem{fill:#d9d48c}
+#scene.packed .crowd{opacity:1}
+@media (max-width:860px){.stage{grid-template-columns:1fr}h1{font-size:28px}.panel h2{font-size:26px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">Week 17 · Science · Grades 3 and 4 · 3-LS1-1, 4-LS1-1</div>
+  <h1>How Plants Grow: The Plant Life Cycle</h1>
+  <p class="eq"><b>Essential question:</b> How does a plant grow and make new plants?</p>
+
+  <div class="steps" id="steps"></div>
+
+  <div class="stage">
+    <div class="scene">
+      <svg id="scene" viewBox="0 0 800 520" role="img" aria-label="Animated plant growing through its life cycle">
+        <defs>
+          <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3ff"/><stop offset="1" stop-color="#eef8ff"/></linearGradient>
+          <linearGradient id="g-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6b3f"/><stop offset="1" stop-color="#6e4826"/></linearGradient>
+          <radialGradient id="g-fruit" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffb38a"/><stop offset="1" stop-color="#e8590c"/></radialGradient>
+          <clipPath id="clip-soil"><rect x="0" y="330" width="800" height="190"/></clipPath>
+        </defs>
+        <!-- sky -->
+        <rect id="sky" x="0" y="0" width="800" height="335" fill="url(#g-sky)" style="transition:fill 1s"/>
+        <g id="sun" style="transition:opacity 1s">
+          <g id="sun-rays" stroke="#f4b400" stroke-width="5" stroke-linecap="round">
+            <line x1="110" y1="20" x2="110" y2="36"/><line x1="110" y1="124" x2="110" y2="140"/><line x1="50" y1="80" x2="66" y2="80"/><line x1="154" y1="80" x2="170" y2="80"/>
+            <line x1="68" y1="38" x2="79" y2="49"/><line x1="141" y1="111" x2="152" y2="122"/><line x1="68" y1="122" x2="79" y2="111"/><line x1="141" y1="49" x2="152" y2="38"/>
+          </g>
+          <circle cx="110" cy="80" r="34" fill="#ffd43b" stroke="#f4b400" stroke-width="3"/>
+        </g>
+        <!-- light beams toward plant (seedling+) -->
+        <g id="beams" class="fade hide" stroke="#ffe066" stroke-width="10" stroke-linecap="round" opacity=".55">
+          <line x1="150" y1="110" x2="330" y2="200" stroke-dasharray="14 14"/><line x1="140" y1="125" x2="330" y2="270" stroke-dasharray="14 14"/>
+        </g>
+        <!-- cloud + rain -->
+        <g id="cloud" class="fade">
+          <g fill="#ffffff" stroke="#c9d6e3" stroke-width="2">
+            <ellipse cx="560" cy="70" rx="70" ry="30"/><ellipse cx="610" cy="58" rx="46" ry="30"/><ellipse cx="515" cy="62" rx="38" ry="24"/>
+          </g>
+        </g>
+        <g id="rain" class="fade hide" fill="#3a7bd5">
+          <path class="drop" d="M520 110 q-6 12 0 16 q6 -4 0 -16z" style="animation-delay:0s"/>
+          <path class="drop" d="M550 110 q-6 12 0 16 q6 -4 0 -16z" style="animation-delay:.35s"/>
+          <path class="drop" d="M580 110 q-6 12 0 16 q6 -4 0 -16z" style="animation-delay:.7s"/>
+          <path class="drop" d="M610 110 q-6 12 0 16 q6 -4 0 -16z" style="animation-delay:.2s"/>
+          <path class="drop" d="M495 110 q-6 12 0 16 q6 -4 0 -16z" style="animation-delay:.55s"/>
+        </g>
+        <!-- ground -->
+        <rect x="0" y="330" width="800" height="190" fill="url(#g-soil)"/>
+        <path d="M0 330 Q 100 322 200 330 T 400 330 T 600 330 T 800 330 V 340 H 0 Z" fill="#5e9e4a"/>
+        <g fill="#5a3a1c" opacity=".5"><circle cx="80" cy="400" r="5"/><circle cx="180" cy="470" r="4"/><circle cx="640" cy="420" r="6"/><circle cx="720" cy="490" r="4"/><circle cx="280" cy="500" r="3"/><circle cx="540" cy="480" r="5"/></g>
+        <text x="16" y="508" font-size="15" fill="#f3e3cf" font-weight="700">soil (underground view)</text>
+        <!-- crowded neighbor plants (what-if space) -->
+        <g class="crowd fade" opacity="0" fill="#5e9e4a" stroke="#3d6e2f" stroke-width="2">
+          <rect x="350" y="230" width="8" height="100"/><rect x="445" y="220" width="8" height="110"/>
+          <ellipse cx="340" cy="235" rx="22" ry="9"/><ellipse cx="465" cy="225" rx="22" ry="9"/>
+        </g>
+
+        <!-- water soaking into seed (germination) -->
+        <g id="soakdots" class="fade hide" fill="#3a7bd5">
+          <circle class="soak" cx="340" cy="380" r="5" style="--dx:50px;--dy:15px"/>
+          <circle class="soak" cx="460" cy="372" r="5" style="--dx:-50px;--dy:22px;animation-delay:.6s"/>
+          <circle class="soak" cx="400" cy="350" r="5" style="--dx:0px;--dy:35px;animation-delay:1.1s"/>
+        </g>
+
+        <!-- roots -->
+        <g fill="none" stroke="#f3d9a4" stroke-linecap="round" clip-path="url(#clip-soil)">
+          <path id="root1" class="grow hide" d="M400 400 C 398 420, 404 440, 400 462" stroke-width="5" style="transform-origin:50% 0%"/>
+          <g id="root2" class="grow hide" stroke-width="4" style="transform-origin:50% 0%">
+            <path d="M400 335 C 400 380, 396 420, 400 470"/><path d="M400 380 C 380 395, 365 405, 350 425"/><path d="M400 385 C 420 400, 440 410, 452 430"/>
+          </g>
+          <g id="root3" class="grow hide" stroke-width="4" style="transform-origin:50% 0%">
+            <path d="M400 335 C 402 400, 396 450, 400 510"/><path d="M400 360 C 370 380, 330 395, 300 430"/><path d="M400 365 C 440 385, 480 400, 505 440"/>
+            <path d="M400 400 C 380 430, 360 450, 345 490"/><path d="M400 405 C 425 430, 440 460, 455 495"/><path d="M330 400 C 315 410, 300 410, 285 405" stroke-width="3"/><path d="M480 410 C 495 418, 510 420, 525 415" stroke-width="3"/>
+          </g>
+        </g>
+
+        <!-- seed -->
+        <g id="seed" class="grow" style="transform-origin:50% 50%">
+          <ellipse cx="400" cy="395" rx="26" ry="16" fill="#c89b5e" stroke="#7c5a3a" stroke-width="3"/>
+          <path d="M382 392 C 392 385, 408 385, 418 392" fill="none" stroke="#7c5a3a" stroke-width="2"/>
+          <path id="crack" class="fade hide" d="M396 380 l6 8 l-5 6 l7 8" fill="none" stroke="#5a3a1c" stroke-width="2.5"/>
+        </g>
+        <!-- shoot hook (germination) -->
+        <path id="shoot" class="grow hide" d="M402 382 C 404 360, 400 345, 392 340 C 386 336, 382 342, 386 346" fill="none" stroke="#5e9e4a" stroke-width="6" stroke-linecap="round" style="transform-origin:50% 100%"/>
+
+        <!-- seedling -->
+        <g id="seedling" class="grow hide" style="transform-origin:50% 100%">
+          <rect id="seedling-stem" x="397" y="262" width="6" height="70" fill="#5e9e4a"/>
+          <g id="seedling-leaves" stroke="#3d6e2f" stroke-width="2">
+            <path d="M400 266 C 380 240, 350 245, 345 258 C 360 272, 385 272, 400 266 Z" fill="#69b34c"/>
+            <path d="M400 266 C 420 240, 450 245, 455 258 C 440 272, 415 272, 400 266 Z" fill="#69b34c"/>
+          </g>
+        </g>
+
+        <!-- grown plant -->
+        <g id="plant" class="grow hide" style="transform-origin:50% 100%">
+          <g class="sway">
+            <rect id="stem" x="395" y="150" width="10" height="182" rx="4" fill="#3d8b3d"/>
+            <g id="plant-leaves" stroke="#2b6a2b" stroke-width="2">
+              <path d="M400 290 C 370 260, 320 262, 300 280 C 330 300, 375 302, 400 290 Z" fill="#2f9e44"/>
+              <path d="M400 250 C 430 220, 480 222, 500 240 C 470 260, 425 262, 400 250 Z" fill="#37b24d"/>
+              <path d="M400 210 C 372 182, 330 184, 312 200 C 338 220, 378 222, 400 210 Z" fill="#2f9e44"/>
+              <path d="M400 180 C 425 158, 462 160, 478 174 C 455 190, 420 190, 400 180 Z" fill="#37b24d"/>
+            </g>
+            <!-- bud -->
+            <g id="bud" class="fade hide"><ellipse cx="400" cy="140" rx="10" ry="16" fill="#69b34c" stroke="#2b6a2b" stroke-width="2"/><path d="M394 132 q6 -14 12 0" fill="#f783ac"/></g>
+            <!-- flower -->
+            <g id="flower" class="grow hide" style="transform-origin:50% 50%">
+              <g fill="#f783ac" stroke="#d6336c" stroke-width="2">
+                <ellipse cx="400" cy="108" rx="13" ry="26"/><ellipse cx="400" cy="160" rx="13" ry="26"/>
+                <ellipse cx="374" cy="134" rx="26" ry="13"/><ellipse cx="426" cy="134" rx="26" ry="13"/>
+                <ellipse cx="382" cy="116" rx="13" ry="24" transform="rotate(-45 382 116)"/><ellipse cx="418" cy="116" rx="13" ry="24" transform="rotate(45 418 116)"/>
+                <ellipse cx="382" cy="152" rx="13" ry="24" transform="rotate(45 382 152)"/><ellipse cx="418" cy="152" rx="13" ry="24" transform="rotate(-45 418 152)"/>
+              </g>
+              <circle cx="400" cy="134" r="15" fill="#ffd43b" stroke="#e8a800" stroke-width="2"/>
+              <g fill="#f08c00"><circle cx="394" cy="129" r="2.5"/><circle cx="405" cy="128" r="2.5"/><circle cx="400" cy="138" r="2.5"/><circle cx="392" cy="140" r="2.5"/><circle cx="408" cy="139" r="2.5"/></g>
+            </g>
+            <!-- fruit -->
+            <g id="fruit" class="grow hide" style="transform-origin:50% 0%">
+              <path d="M400 128 v-14" stroke="#3d6e2f" stroke-width="5"/>
+              <path d="M402 118 c 10 -12, 24 -10, 28 -4 c -10 6, -20 8, -28 4z" fill="#37b24d"/>
+              <circle cx="400" cy="160" r="38" fill="url(#g-fruit)" stroke="#c2410c" stroke-width="3"/>
+              <!-- cutaway seeds -->
+              <path d="M400 128 A 32 32 0 0 1 400 192 Z" fill="#fff4e6" stroke="#c2410c" stroke-width="2"/>
+              <g fill="#7c5a3a"><ellipse cx="410" cy="150" rx="5" ry="3"/><ellipse cx="416" cy="163" rx="5" ry="3"/><ellipse cx="408" cy="174" rx="5" ry="3"/></g>
+            </g>
+          </g>
+        </g>
+
+        <!-- pollination -->
+        <g id="pollinate" class="fade hide">
+          <g fill="#f59f00"><circle class="pollen" cx="372" cy="112" r="3"/><circle class="pollen" cx="428" cy="104" r="3" style="animation-delay:.4s"/><circle class="pollen" cx="440" cy="128" r="3" style="animation-delay:.8s"/><circle class="pollen" cx="360" cy="132" r="3" style="animation-delay:1.2s"/></g>
+          <!-- second flower to show pollen traveling -->
+          <g transform="translate(640 200) scale(.55)">
+            <rect x="-5" y="20" width="10" height="240" fill="#3d8b3d"/>
+            <g fill="#ffa8a8" stroke="#e03131" stroke-width="2"><ellipse cx="0" cy="-26" rx="13" ry="26"/><ellipse cx="0" cy="26" rx="13" ry="26"/><ellipse cx="-26" cy="0" rx="26" ry="13"/><ellipse cx="26" cy="0" rx="26" ry="13"/></g>
+            <circle r="15" fill="#ffd43b" stroke="#e8a800" stroke-width="2"/>
+          </g>
+          <g id="bee">
+            <ellipse cx="0" cy="0" rx="17" ry="11" fill="#ffd43b" stroke="#1f2430" stroke-width="2"/>
+            <path d="M-6 -10 v20 M4 -11 v22" stroke="#1f2430" stroke-width="4"/>
+            <ellipse cx="-2" cy="-14" rx="9" ry="6" fill="#e7f5ff" stroke="#74c0fc" stroke-width="1.5" opacity=".9"/>
+            <ellipse cx="8" cy="-13" rx="8" ry="5" fill="#e7f5ff" stroke="#74c0fc" stroke-width="1.5" opacity=".9"/>
+            <circle cx="-8" cy="6" r="2.5" fill="#f59f00"/><circle cx="2" cy="8" r="2.5" fill="#f59f00"/>
+          </g>
+        </g>
+
+        <!-- dispersal -->
+        <g id="disperse" class="fade hide">
+          <g stroke="#9fb3c8" stroke-width="4" fill="none" stroke-linecap="round">
+            <path class="windline" d="M210 120 C 300 100, 380 130, 470 110"/><path class="windline" d="M250 190 C 340 170, 430 200, 540 180" style="animation-delay:.4s"/>
+            <path class="windline" d="M200 250 C 300 235, 380 255, 480 240" style="animation-delay:.8s"/>
+          </g>
+          <text x="214" y="104" font-size="16" font-weight="700" fill="#5d6475">wind</text>
+          <!-- winged seeds -->
+          <g class="drift" style="--dx:300px;--dy:120px"><ellipse cx="420" cy="150" rx="5" ry="3" fill="#7c5a3a"/><path d="M420 150 c 10 -18, 30 -22, 36 -18 c -8 12, -22 18, -36 18z" fill="#e9d8a6" stroke="#a68a4a"/></g>
+          <g class="drift" style="--dx:260px;--dy:180px;animation-delay:1.3s"><ellipse cx="410" cy="170" rx="5" ry="3" fill="#7c5a3a"/><path d="M410 170 c 10 -18, 30 -22, 36 -18 c -8 12, -22 18, -36 18z" fill="#e9d8a6" stroke="#a68a4a"/></g>
+          <g class="drift" style="--dx:-240px;--dy:170px;animation-delay:2.4s"><ellipse cx="390" cy="160" rx="5" ry="3" fill="#7c5a3a"/><path d="M390 160 c -10 -18, -30 -22, -36 -18 c 8 12, 22 18, 36 18z" fill="#e9d8a6" stroke="#a68a4a"/></g>
+          <!-- water stream carrying a seed -->
+          <path d="M560 330 C 620 322, 700 338, 800 328 V 345 C 700 352, 620 340, 560 345 Z" fill="#74c0fc" opacity=".8"/>
+          <ellipse class="drift" cx="580" cy="334" rx="7" ry="4" fill="#7c5a3a" style="--dx:200px;--dy:0px;animation-delay:.5s"/>
+          <text x="700" y="318" font-size="16" font-weight="700" fill="#1f4fa8">water</text>
+          <!-- animal: tracks + seed in droppings path (no faces) -->
+          <g transform="translate(90 300)" fill="#5d6475">
+            <ellipse cx="0" cy="0" rx="6" ry="4"/><ellipse cx="22" cy="-8" rx="6" ry="4"/><ellipse cx="44" cy="0" rx="6" ry="4"/><ellipse cx="66" cy="-8" rx="6" ry="4"/>
+          </g>
+          <text x="80" y="284" font-size="16" font-weight="700" fill="#5d6475">animals</text>
+          <!-- landed new seed -->
+          <ellipse id="newseed" cx="560" cy="385" rx="12" ry="7" fill="#c89b5e" stroke="#7c5a3a" stroke-width="2"/>
+        </g>
+
+        <!-- stage labels on scene -->
+        <g id="tag" font-weight="700">
+          <rect x="560" y="470" width="226" height="38" rx="10" fill="#ffffff" stroke="#1f2430" stroke-width="2" opacity=".92"/>
+          <text id="tagtext" x="673" y="495" font-size="19" text-anchor="middle" fill="#1f2430">Seed</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="panel" aria-live="polite">
+      <div class="snum" id="snum">Stage 1 of 8</div>
+      <h2 id="stitle">Seed</h2>
+      <p class="lead" id="slead"></p>
+      <ul id="sbul"></ul>
+      <div class="needs" id="needs"></div>
+      <div class="word" id="sword"></div>
+      <div class="dyk" id="sdyk"></div>
+      <div class="think" id="sthink"></div>
+      <div class="nav">
+        <button id="prev">◀ Back</button>
+        <button class="primary" id="next">Next ▶</button>
+        <button id="play">▶ Play all</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="whatif">
+    <h3>What if...?</h3>
+    <div class="row">
+      <button data-w="dry">No water</button>
+      <button data-w="dark">No sunlight</button>
+      <button data-w="packed">No space</button>
+      <button data-w="">Everything it needs</button>
+    </div>
+    <div class="msg" id="wmsg">Pick a "What if" to see what happens to the plant. (Works best on the Seedling and Growing Plant stages.)</div>
+  </div>
+
+  <div class="cyclemap">
+    <h3>The whole cycle</h3>
+    <svg id="wheel" viewBox="0 0 520 330" role="img" aria-label="Life cycle wheel"></svg>
+  </div>
+</main>
+
+<script>
+const NEEDS = ["water","sunlight","air","nutrients","space"];
+const S = [
+ {t:"Seed", lead:"A seed is a tiny baby plant packed inside a tough coat, with stored food to help it start growing.",
+  b:["The <b>seed coat</b> protects the baby plant.","Inside is stored <b>food</b> for the baby plant.","The seed rests in the soil until it gets water and warmth."],
+  needs:["water"], w:"<b>seed coat:</b> the hard outside layer that protects a seed.", d:"Did you know? Some seeds can wait years in the soil before they start to grow!", q:"What does a seed need before it can start to grow?"},
+ {t:"Germination", lead:"The seed takes in water, swells up, and splits open. The plant inside wakes up and starts to grow.",
+  b:["Water soaks into the seed and it gets bigger.","The <b>root</b> grows first. It always grows <b>down</b>.","Then the <b>shoot</b> grows <b>up</b> toward the light."],
+  needs:["water","air"], w:"<b>germination:</b> when a seed starts to grow.", d:"Did you know? Roots grow down even if you plant a seed upside down!", q:"Why do you think the root grows before the shoot?"},
+ {t:"Seedling", lead:"The shoot pushes out of the soil and opens its first leaves. Now it is a seedling!",
+  b:["The first leaves catch <b>sunlight</b>.","Leaves use sunlight, water, and air to make the plant's own <b>food</b>.","Roots grow longer to find more water."],
+  needs:["water","sunlight","air"], w:"<b>seedling:</b> a young plant that just came out of the soil.", d:"Did you know? Grade 4 word: making food from sunlight is called <b>photosynthesis</b>.", q:"Where does a seedling get its food now that the seed's food is used up?"},
+ {t:"Growing Plant", lead:"The plant grows taller with more leaves and bigger roots.",
+  b:["The <b>stem</b> grows tall and carries water up to the leaves.","More <b>leaves</b> make more food.","<b>Roots</b> spread out to take in water and <b>nutrients</b> from the soil."],
+  needs:["water","sunlight","air","nutrients","space"], w:"<b>nutrients:</b> things in the soil that help a plant stay healthy.", d:"Try the \"What if\" buttons below to see what happens when a plant is missing something it needs.", q:"Which need do you think is most important? Why?"},
+ {t:"Adult Plant: Flowers", lead:"The plant is now an adult. It grows flowers so it can make new plants.",
+  b:["A <b>bud</b> opens into a <b>flower</b>.","The flower has yellow powder called <b>pollen</b>.","Bright colors and sweet smells bring bees and other insects."],
+  needs:["water","sunlight","air","nutrients","space"], w:"<b>pollen:</b> a yellow powder flowers need to make seeds.", d:"Did you know? Some flowers have patterns only bees can see!", q:"Why do you think flowers are so colorful?"},
+ {t:"Pollination", lead:"Bees and other insects carry pollen from flower to flower. Wind can move pollen too.",
+  b:["A bee drinks nectar and pollen sticks to its body.","When it visits the next flower, some pollen rubs off.","Now the flower can start making <b>seeds</b>."],
+  needs:["water","sunlight","air"], w:"<b>pollination:</b> moving pollen from one flower to another so seeds can form.", d:"Did you know? A honeybee can visit hundreds of flowers in one trip!", q:"What would happen to plants if there were no bees?"},
+ {t:"Fruit and Seeds", lead:"The petals fall off and part of the flower grows into a fruit. The fruit holds and protects the seeds.",
+  b:["The flower's petals dry up and fall off.","A <b>fruit</b> grows where the flower was.","Inside the fruit are new <b>seeds</b>."],
+  needs:["water","sunlight"], w:"<b>fruit:</b> the part of a plant that protects the seeds.", d:"Did you know? Tomatoes, cucumbers, and pumpkins are all fruits because they hold seeds!", q:"Name a fruit you have eaten. Where were its seeds?"},
+ {t:"Seed Dispersal", lead:"Seeds travel to new places so they have room to grow. Then the cycle starts again!",
+  b:["<b>Wind</b> blows light seeds far away.","<b>Water</b> carries some seeds down rivers.","<b>Animals</b> eat fruit or carry seeds stuck to their fur."],
+  needs:["space"], w:"<b>seed dispersal:</b> how seeds travel to new places.", d:"When a seed lands in good soil, it becomes Stage 1 again. That's why it is called a life <b>cycle</b>!", q:"Why is it good for seeds to land far away from the parent plant?"}
+];
+// visibility map: id -> stages where shown
+const SHOW = {
+  seed:[0,1], crack:[1], soakdots:[1], rain:[1], shoot:[1], root1:[1], root2:[2], root3:[3,4,5,6,7],
+  seedling:[2], plant:[3,4,5,6,7], bud:[3], flower:[4,5], pollinate:[5], fruit:[6,7], disperse:[7], beams:[2,3,4]
+};
+const $ = id => document.getElementById(id);
+let cur = 0, timer = null;
+const visited = new Set([0]);
+
+function setStage(i){
+  cur = Math.max(0, Math.min(S.length-1, i)); visited.add(cur);
+  for (const id in SHOW) {
+    const el = $(id); if(!el) continue;
+    const on = SHOW[id].includes(cur);
+    el.classList.toggle("hide", !on);
+    if (el.classList.contains("grow")) el.style.transform = on ? "scale(1)" : "scale(.2)";
+  }
+  $("seed").style.transform = cur===1 ? "scale(1.25)" : (cur===0 ? "scale(1)" : "scale(.2)");
+  const s = S[cur];
+  $("snum").textContent = `Stage ${cur+1} of ${S.length}`;
+  $("stitle").textContent = s.t; $("tagtext").textContent = s.t;
+  $("slead").textContent = s.lead;
+  $("sbul").innerHTML = s.b.map(x=>`<li>${x}</li>`).join("");
+  $("needs").innerHTML = "<span style='font-size:15px;color:#5d6475;font-weight:600'>Needs now:</span> " + NEEDS.map(n=>`<span class="need ${s.needs.includes(n)?"on":""}">${n}</span>`).join("");
+  $("sword").innerHTML = s.w; $("sdyk").innerHTML = s.d; $("sthink").textContent = "Think: " + s.q;
+  $("prev").disabled = cur===0;
+  $("next").textContent = cur===S.length-1 ? "Start again ↺" : "Next ▶";
+  document.querySelectorAll("#steps button").forEach((b,k)=>{ b.classList.toggle("on",k===cur); b.classList.toggle("done",visited.has(k)&&k!==cur); });
+  document.querySelectorAll("#wheel g.node").forEach((g,k)=>g.classList.toggle("on",k===cur));
+}
+S.forEach((s,i)=>{ const b=document.createElement("button"); b.textContent=(i+1)+". "+s.t; b.onclick=()=>{stop();setStage(i)}; $("steps").append(b); });
+$("next").onclick = ()=>{ stop(); setStage(cur===S.length-1 ? 0 : cur+1); };
+$("prev").onclick = ()=>{ stop(); setStage(cur-1); };
+function stop(){ if(timer){clearInterval(timer);timer=null;$("play").textContent="▶ Play all";} }
+$("play").onclick = ()=>{
+  if(timer){ stop(); return; }
+  $("play").textContent="⏸ Pause"; if(cur===S.length-1) setStage(0);
+  timer = setInterval(()=>{ if(cur>=S.length-1){ stop(); return; } setStage(cur+1); }, 6000);
+};
+document.addEventListener("keydown",e=>{ if(e.key==="ArrowRight") $("next").click(); if(e.key==="ArrowLeft" && cur>0) $("prev").click(); });
+
+// What if
+const WMSG = {
+  dry:"<b>No water:</b> the leaves dry up and turn yellow-brown, and the plant droops. Without water, the plant cannot make food or stand up straight.",
+  dark:"<b>No sunlight:</b> the plant turns pale yellow and weak. Leaves need sunlight to make food, so the plant slowly starves.",
+  packed:"<b>No space:</b> other plants crowd in and take the water, nutrients, and sunlight. The plant grows small and weak.",
+  "":"<b>Everything it needs:</b> water, sunlight, air, nutrients, and space. The plant is healthy and green!"
+};
+document.querySelectorAll(".whatif button").forEach(b=>b.onclick=()=>{
+  const w=b.dataset.w, sc=$("scene");
+  sc.classList.remove("dry","dark","packed"); if(w) sc.classList.add(w);
+  document.querySelectorAll(".whatif button").forEach(x=>x.classList.toggle("on",x===b && !!w));
+  if(w && cur<2) setStage(3);
+  $("wmsg").innerHTML = WMSG[w];
+});
+
+// Cycle wheel
+(function(){
+  const W=$("wheel"), cx=260, cy=165, R=125, NS="http://www.w3.org/2000/svg";
+  const arrow = document.createElementNS(NS,"circle"); arrow.setAttribute("cx",cx); arrow.setAttribute("cy",cy); arrow.setAttribute("r",R);
+  arrow.setAttribute("fill","none"); arrow.setAttribute("stroke","#cfd8c8"); arrow.setAttribute("stroke-width","6"); arrow.setAttribute("stroke-dasharray","10 8"); W.append(arrow);
+  const mid=document.createElementNS(NS,"text"); mid.setAttribute("x",cx); mid.setAttribute("y",cy+6); mid.setAttribute("text-anchor","middle"); mid.setAttribute("font-size","20"); mid.setAttribute("font-weight","700"); mid.setAttribute("fill","#2f9e44"); mid.textContent="Plant Life Cycle ↻"; W.append(mid);
+  S.forEach((s,i)=>{
+    const a=-Math.PI/2 + i*2*Math.PI/S.length, x=cx+R*Math.cos(a), y=cy+R*Math.sin(a);
+    const g=document.createElementNS(NS,"g"); g.setAttribute("class","node");
+    const c=document.createElementNS(NS,"circle"); c.setAttribute("cx",x); c.setAttribute("cy",y); c.setAttribute("r",30); c.setAttribute("fill","#fff"); c.setAttribute("stroke","#2f9e44"); c.setAttribute("stroke-width","3");
+    const n=document.createElementNS(NS,"text"); n.setAttribute("x",x); n.setAttribute("y",y+7); n.setAttribute("text-anchor","middle"); n.setAttribute("font-size","20"); n.setAttribute("font-weight","800"); n.setAttribute("fill","#1f2430"); n.textContent=i+1;
+    const l=document.createElementNS(NS,"text"); const lx=cx+(R+52)*Math.cos(a), ly=cy+(R+40)*Math.sin(a);
+    l.setAttribute("x",Math.max(55,Math.min(465,lx))); l.setAttribute("y",Math.max(16,Math.min(322,ly+5))); l.setAttribute("text-anchor","middle"); l.setAttribute("font-size","14"); l.setAttribute("font-weight","600"); l.setAttribute("fill","#5d6475");
+    l.textContent=s.t.replace("Adult Plant: ","");
+    g.append(c,n); W.append(g,l); g.addEventListener("click",()=>{stop();setStage(i);});
+  });
+})();
+setStage(0);
+</script>
+</body>
+</html>
