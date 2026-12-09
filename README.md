@@ -7,3 +7,4 @@ Interactive guided notes for Grades 3 and 4 science. Each page has fill-in notes
 - [plant-parts/](plant-parts/index.html): Plant Parts and Functions (Week 16, Life Cycles, Traits and Structure unit; 4-LS1-1, 3-LS1-1)
 - [plant-parts-review/](plant-parts-review/index.html): Plant Parts Review (Week 17 Monday): explore the plant, mystery part, "Who am I?" clues, quick check
 - [plant-growth/](plant-growth/index.html): How Plants Grow (Week 17 Tuesday): animated 8-stage plant life cycle (seed to seed dispersal), "What if" buttons (no water, no sunlight, no space), and a clickable cycle wheel
+- [plants-quiz/](plants-quiz/index.html): Plants Quiz (Week 17 Wednesday): 17 questions on plant parts, needs, growth stages, and reproduction; students turn it in, teacher code shows the score on the student device
