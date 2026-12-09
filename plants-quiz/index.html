@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plants Quiz: Week 17</title>
+<style>
+:root{--bg:#eef3ea;--paper:#fff;--ink:#16181c;--muted:#5d636d;--line:#cfd8c8;--box:#f1f6ee;--accent:#2f9e44;--good:#1d7a3e;--goodbg:#e3f4e8;--bad:#b3261e;--badbg:#fbe7e5;--chosen:#dff3e3}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Segoe UI",system-ui,Arial,sans-serif;padding:20px 14px 80px}
+.sheet{max-width:820px;margin:0 auto;background:var(--paper);border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.12);padding:24px clamp(16px,4vw,40px) 36px}
+.namebar{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.namebar label{font-weight:700}
+.namebar input{flex:1;min-width:0;font:inherit;border:0;border-bottom:2px solid var(--ink);padding:2px 4px}
+h1{font-size:34px;line-height:1.1;margin:6px 0 4px}
+.sub{color:var(--muted);margin:0 0 12px;font-size:16px}
+.directions{background:var(--box);border-radius:8px;padding:10px 14px;font-size:16px}
+.sec{margin:28px 0 6px;border-bottom:3px dotted var(--accent)}
+.sec h2{margin:0 0 4px;font-size:22px;color:#1f6f30}
+.q{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:14px 0;border-top:1px solid var(--line)}
+.sec+.q{border-top:0}
+.qn{background:var(--ink);color:#fff;font-weight:800;font-size:14px;width:26px;height:26px;display:grid;place-items:center;border-radius:3px;margin-top:2px}
+.q p{margin:0 0 8px;font-weight:600}
+.mc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:600px){.mc{grid-template-columns:1fr}}
+.opt{font:inherit;text-align:left;display:flex;gap:10px;align-items:center;border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.opt .l{font-weight:800;border:2px solid var(--ink);border-radius:50%;width:28px;height:28px;display:grid;place-items:center;flex:none;font-size:14px}
+.opt.on{border-color:var(--accent);background:var(--chosen)}
+.opt.on .l{background:var(--accent);border-color:var(--accent);color:#fff}
+.ords{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ord{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:10px;padding:6px 10px}
+.ord select{font:inherit;font-weight:800;padding:2px 6px;border-radius:6px}
+textarea{width:100%;font:inherit;border:2px solid var(--line);border-radius:10px;padding:8px}
+.small{font-size:14px;color:var(--muted);font-weight:400!important}
+#fin{margin-top:28px;text-align:center;background:var(--box);border-radius:10px;padding:16px}
+button.big{font:inherit;font-weight:800;font-size:20px;background:var(--accent);color:#fff;border:0;border-radius:12px;padding:12px 28px;cursor:pointer}
+button.alt{font:inherit;font-weight:700;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:8px 16px;margin-left:8px;cursor:pointer}
+.bad{color:var(--bad);font-weight:700}
+#teacher{margin-top:28px;background:var(--box);border-radius:10px;padding:16px}
+#teacher .bigt{font-size:22px;font-weight:800;margin:0 0 6px}
+#teacher input{font:inherit;width:7em;padding:4px 8px;border:2px solid var(--ink);border-radius:8px}
+#teacher button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:8px;padding:6px 14px;cursor:pointer}
+.locked .opt,.locked select,.locked textarea{pointer-events:none}
+.good{outline:3px solid var(--good);outline-offset:3px;border-radius:10px;background:var(--goodbg)!important}
+.wrong{outline:3px solid var(--bad);outline-offset:3px;border-radius:10px;background:var(--badbg)!important}
+.per span{display:inline-block;margin:3px;padding:2px 8px;border-radius:6px;font-weight:700;font-size:15px}
+.qg{background:var(--goodbg);color:var(--good)}.qb{background:var(--badbg);color:var(--bad)}.qp{background:#eee;color:#444}
+.wbox{background:#fff;border:2px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0}
+</style>
+</head>
+<body>
+<div class="sheet">
+<div class="namebar"><label for="student">Name</label><input id="student" autocomplete="off"></div>
+<h1>Plants Quiz</h1>
+<p class="sub">Week 17 Science · Plant parts, what plants need, how plants grow, and how plants make new plants</p>
+<div class="directions"><b>Directions:</b> Read each question and tap the best answer. Your answers save as you go. You will <b>not</b> see if answers are right or wrong. When you finish, tap <b>I'm finished</b> at the bottom.</div>
+<div class="sec"><h2>Part A: Plant Parts</h2></div>
+<div class="q"><span class="qn">1</span><div><p>Which part holds the plant in the soil and takes in water?</p><div class="mc" data-id="q1"><button type="button" class="opt" data-v="roots"><span class="l">A</span>roots</button><button type="button" class="opt" data-v="stem"><span class="l">B</span>stem</button><button type="button" class="opt" data-v="leaves"><span class="l">C</span>leaves</button><button type="button" class="opt" data-v="flower"><span class="l">D</span>flower</button></div></div></div>
+<div class="q"><span class="qn">2</span><div><p>Which part holds the plant up and carries water to the leaves?</p><div class="mc" data-id="q2"><button type="button" class="opt" data-v="flower"><span class="l">A</span>flower</button><button type="button" class="opt" data-v="roots"><span class="l">B</span>roots</button><button type="button" class="opt" data-v="stem"><span class="l">C</span>stem</button><button type="button" class="opt" data-v="seed"><span class="l">D</span>seed</button></div></div></div>
+<div class="q"><span class="qn">3</span><div><p>Which part uses sunlight to make food for the plant?</p><div class="mc" data-id="q3"><button type="button" class="opt" data-v="roots"><span class="l">A</span>roots</button><button type="button" class="opt" data-v="leaves"><span class="l">B</span>leaves</button><button type="button" class="opt" data-v="stem"><span class="l">C</span>stem</button><button type="button" class="opt" data-v="fruit"><span class="l">D</span>fruit</button></div></div></div>
+<div class="q"><span class="qn">4</span><div><p>Which part makes seeds so new plants can grow?</p><div class="mc" data-id="q4"><button type="button" class="opt" data-v="leaves"><span class="l">A</span>leaves</button><button type="button" class="opt" data-v="stem"><span class="l">B</span>stem</button><button type="button" class="opt" data-v="roots"><span class="l">C</span>roots</button><button type="button" class="opt" data-v="flower"><span class="l">D</span>flower</button></div></div></div>
+<div class="sec"><h2>Part B: What Plants Need</h2></div>
+<div class="q"><span class="qn">5</span><div><p>Which of these does a plant NOT need to grow?</p><div class="mc" data-id="q5"><button type="button" class="opt" data-v="water"><span class="l">A</span>water</button><button type="button" class="opt" data-v="sunlight"><span class="l">B</span>sunlight</button><button type="button" class="opt" data-v="toys"><span class="l">C</span>toys</button><button type="button" class="opt" data-v="air"><span class="l">D</span>air</button></div></div></div>
+<div class="q"><span class="qn">6</span><div><p>Plants make their own food using...</p><div class="mc" data-id="q6"><button type="button" class="opt" data-v="sunlight"><span class="l">A</span>sunlight</button><button type="button" class="opt" data-v="sugar from the store"><span class="l">B</span>sugar from the store</button><button type="button" class="opt" data-v="rocks"><span class="l">C</span>rocks</button><button type="button" class="opt" data-v="snow"><span class="l">D</span>snow</button></div></div></div>
+<div class="q"><span class="qn">7</span><div><p>What do plants get from the soil?</p><div class="mc" data-id="q7"><button type="button" class="opt" data-v="nutrients"><span class="l">A</span>nutrients</button><button type="button" class="opt" data-v="sunlight"><span class="l">B</span>sunlight</button><button type="button" class="opt" data-v="pollen"><span class="l">C</span>pollen</button><button type="button" class="opt" data-v="fruit"><span class="l">D</span>fruit</button></div></div></div>
+<div class="sec"><h2>Part C: Stages of Growth</h2></div>
+<div class="q"><span class="qn">8</span><div><p>What is the FIRST stage of a plant&#x27;s life cycle?</p><div class="mc" data-id="q8"><button type="button" class="opt" data-v="adult plant"><span class="l">A</span>adult plant</button><button type="button" class="opt" data-v="seedling"><span class="l">B</span>seedling</button><button type="button" class="opt" data-v="seed"><span class="l">C</span>seed</button><button type="button" class="opt" data-v="flower"><span class="l">D</span>flower</button></div></div></div>
+<div class="q"><span class="qn">9</span><div><p>Which stage comes right after germination?</p><div class="mc" data-id="q9"><button type="button" class="opt" data-v="seed"><span class="l">A</span>seed</button><button type="button" class="opt" data-v="seedling"><span class="l">B</span>seedling</button><button type="button" class="opt" data-v="fruit"><span class="l">C</span>fruit</button><button type="button" class="opt" data-v="pollination"><span class="l">D</span>pollination</button></div></div></div>
+<div class="q"><span class="qn">10</span><div><p>When a seed germinates, which grows first?</p><div class="mc" data-id="q10"><button type="button" class="opt" data-v="the flower"><span class="l">A</span>the flower</button><button type="button" class="opt" data-v="the leaves"><span class="l">B</span>the leaves</button><button type="button" class="opt" data-v="the root"><span class="l">C</span>the root</button><button type="button" class="opt" data-v="the fruit"><span class="l">D</span>the fruit</button></div></div></div>
+<div class="q"><span class="qn">11</span><div><p>What does a seed need to start growing (germinate)?</p><div class="mc" data-id="q11"><button type="button" class="opt" data-v="water"><span class="l">A</span>water</button><button type="button" class="opt" data-v="darkness only"><span class="l">B</span>darkness only</button><button type="button" class="opt" data-v="a fruit"><span class="l">C</span>a fruit</button><button type="button" class="opt" data-v="a bee"><span class="l">D</span>a bee</button></div></div></div>
+<div class="q"><span class="qn">12</span><div><p>Put the stages in order. Pick 1 for the first stage and 4 for the last.</p><div class="ords"><div class="ord"><select data-id="q12.1" aria-label="order for seedling"><option value="">?</option><option>1</option><option>2</option><option>3</option><option>4</option></select><span>seedling</span></div><div class="ord"><select data-id="q12.2" aria-label="order for seed"><option value="">?</option><option>1</option><option>2</option><option>3</option><option>4</option></select><span>seed</span></div><div class="ord"><select data-id="q12.3" aria-label="order for adult plant"><option value="">?</option><option>1</option><option>2</option><option>3</option><option>4</option></select><span>adult plant</span></div><div class="ord"><select data-id="q12.4" aria-label="order for germination"><option value="">?</option><option>1</option><option>2</option><option>3</option><option>4</option></select><span>germination</span></div></div></div></div>
+<div class="sec"><h2>Part D: How Plants Make New Plants</h2></div>
+<div class="q"><span class="qn">13</span><div><p>What is pollination?</p><div class="mc" data-id="q13"><button type="button" class="opt" data-v="moving pollen from one flower to another"><span class="l">A</span>moving pollen from one flower to another</button><button type="button" class="opt" data-v="cutting a flower"><span class="l">B</span>cutting a flower</button><button type="button" class="opt" data-v="planting a seed"><span class="l">C</span>planting a seed</button><button type="button" class="opt" data-v="watering a plant"><span class="l">D</span>watering a plant</button></div></div></div>
+<div class="q"><span class="qn">14</span><div><p>Which part of the plant protects the seeds?</p><div class="mc" data-id="q14"><button type="button" class="opt" data-v="the fruit"><span class="l">A</span>the fruit</button><button type="button" class="opt" data-v="the stem"><span class="l">B</span>the stem</button><button type="button" class="opt" data-v="the roots"><span class="l">C</span>the roots</button><button type="button" class="opt" data-v="the leaves"><span class="l">D</span>the leaves</button></div></div></div>
+<div class="q"><span class="qn">15</span><div><p>What is seed dispersal?</p><div class="mc" data-id="q15"><button type="button" class="opt" data-v="how seeds travel to new places"><span class="l">A</span>how seeds travel to new places</button><button type="button" class="opt" data-v="how roots grow"><span class="l">B</span>how roots grow</button><button type="button" class="opt" data-v="how leaves make food"><span class="l">C</span>how leaves make food</button><button type="button" class="opt" data-v="how flowers open"><span class="l">D</span>how flowers open</button></div></div></div>
+<div class="q"><span class="qn">16</span><div><p>Which is NOT a way seeds travel?</p><div class="mc" data-id="q16"><button type="button" class="opt" data-v="wind"><span class="l">A</span>wind</button><button type="button" class="opt" data-v="water"><span class="l">B</span>water</button><button type="button" class="opt" data-v="animals"><span class="l">C</span>animals</button><button type="button" class="opt" data-v="seeds walk on their own"><span class="l">D</span>seeds walk on their own</button></div></div></div>
+<div class="sec"><h2>Part E: Think About It</h2></div>
+<div class="q"><span class="qn">17</span><div><p>Why does a seed need water to start growing? Explain in a complete sentence.</p><textarea class="write" data-id="w17" rows="3" placeholder="A seed needs water because..."></textarea><p class="small">Your teacher will read this answer.</p></div></div>
+<div id="fin"><p><b>All done?</b> Check that you answered every question. Then tap the button.</p>
+<button type="button" class="big" id="finish">I'm finished</button><p id="finmsg" class="bad" aria-live="polite"></p>
+<div id="sure" hidden><p><b>Are you sure?</b> After you turn it in, you cannot change your answers.</p><button type="button" class="big" id="submit">Yes, turn it in</button><button type="button" class="alt" id="back">Go back</button></div></div>
+<div id="teacher" hidden><p class="bigt">Your quiz is turned in. ★</p><p>Raise your hand. Your teacher will check your score.</p>
+<p><label for="tcode"><b>Teacher code:</b></label> <input id="tcode" type="password" inputmode="numeric" autocomplete="off"> <button type="button" id="unlock">Show score</button></p><div id="result" aria-live="polite"></div></div>
+</div>
+<script>
+(function(){
+const SALT='sq17:', CODEH='7e33bf94', ITEMS=[{"id": "q1", "q": 1, "h": "33bfc628", "kind": "mc"}, {"id": "q2", "q": 2, "h": "98b4e60f", "kind": "mc"}, {"id": "q3", "q": 3, "h": "a3085681", "kind": "mc"}, {"id": "q4", "q": 4, "h": "e37d46c7", "kind": "mc"}, {"id": "q5", "q": 5, "h": "c749388a", "kind": "mc"}, {"id": "q6", "q": 6, "h": "aa8f49bc", "kind": "mc"}, {"id": "q7", "q": 7, "h": "979afe2f", "kind": "mc"}, {"id": "q8", "q": 8, "h": "03b6ae69", "kind": "mc"}, {"id": "q9", "q": 9, "h": "f1217156", "kind": "mc"}, {"id": "q10", "q": 10, "h": "5c83455c", "kind": "mc"}, {"id": "q11", "q": 11, "h": "03a33c6d", "kind": "mc"}, {"id": "q12.1", "q": 12, "h": "9ef216cf", "kind": "sel"}, {"id": "q12.2", "q": 12, "h": "98efcec6", "kind": "sel"}, {"id": "q12.3", "q": 12, "h": "97ed8e9c", "kind": "sel"}, {"id": "q12.4", "q": 12, "h": "9ffee455", "kind": "sel"}, {"id": "q13", "q": 13, "h": "4929481d", "kind": "mc"}, {"id": "q14", "q": 14, "h": "bd06cada", "kind": "mc"}, {"id": "q15", "q": 15, "h": "df2557ab", "kind": "mc"}, {"id": "q16", "q": 16, "h": "880f9adf", "kind": "mc"}], WQ=17;
+const KEY='sq17:answers', DONE='sq17:done';
+function fnv(s){let h=0x811c9dc5;const b=new TextEncoder().encode(s);for(const c of b){h^=c;h=Math.imul(h,16777619)>>>0}return h.toString(16).padStart(8,'0')}
+const norm=s=>String(s).toLowerCase().replace(/\s+/g,'');
+const $=id=>document.getElementById(id);
+function val(id){const mc=document.querySelector('.mc[data-id="'+id+'"]');if(mc){const o=mc.querySelector('.opt.on');return o?o.dataset.v:''}
+  const s=document.querySelector('select[data-id="'+id+'"]');return s?s.value:''}
+function save(){try{const d={name:$('student').value,a:{}};ITEMS.forEach(it=>d.a[it.id]=val(it.id));d.w=document.querySelector('textarea.write').value;localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+document.querySelectorAll('.mc').forEach(mc=>mc.querySelectorAll('.opt').forEach(o=>o.addEventListener('click',()=>{mc.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));o.classList.add('on');save()})));
+document.addEventListener('input',save);document.addEventListener('change',save);
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){$('student').value=d.name||'';document.querySelector('textarea.write').value=d.w||'';
+  ITEMS.forEach(it=>{const v=d.a[it.id];if(!v)return;const mc=document.querySelector('.mc[data-id="'+it.id+'"]');
+    if(mc){mc.querySelectorAll('.opt').forEach(o=>o.classList.toggle('on',o.dataset.v===v))}else{const s=document.querySelector('select[data-id="'+it.id+'"]');if(s)s.value=v}})}}catch(e){}
+function lock(){document.querySelector('.sheet').classList.add('locked');$('student').readOnly=true;document.querySelector('textarea.write').readOnly=true;$('fin').hidden=true;$('teacher').hidden=false}
+let done=false;try{done=localStorage.getItem(DONE)==='1'}catch(e){} if(done)lock();
+function blanks(){const qs=new Set();ITEMS.forEach(it=>{if(!val(it.id))qs.add(it.q)});if(!document.querySelector('textarea.write').value.trim())qs.add(WQ);return [...qs].sort((a,b)=>a-b)}
+$('finish').addEventListener('click',()=>{if(!$('student').value.trim()){$('finmsg').textContent='Please type your name at the top first.';$('student').focus();return}
+  const b=blanks();$('finmsg').textContent=b.length?('You did not answer question'+(b.length>1?'s ':' ')+b.join(', ')+'. You can go back, or turn it in anyway.'):'';
+  $('sure').hidden=false;$('finish').hidden=true});
+$('back').addEventListener('click',()=>{$('sure').hidden=true;$('finish').hidden=false});
+$('submit').addEventListener('click',()=>{save();try{localStorage.setItem(DONE,'1')}catch(e){};lock();window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})});
+$('unlock').addEventListener('click',()=>{
+  const out=$('result');
+  if(fnv(SALT+'teacher'+$('tcode').value.trim())!==CODEH){out.innerHTML='<p class="bad">That code is not right.</p>';return}
+  let right=0,total=0;const per={};
+  ITEMS.forEach(it=>{const v=val(it.id), g=!!v && fnv(SALT+it.id+norm(v))===it.h;total++;if(g)right++;per[it.q]=per[it.q]||[0,0];per[it.q][1]++;if(g)per[it.q][0]++;
+    const el=document.querySelector('.mc[data-id="'+it.id+'"]')||document.querySelector('select[data-id="'+it.id+'"]').parentNode;el.classList.toggle('good',g);el.classList.toggle('wrong',!g)});
+  const pct=Math.round(100*right/total);let rows='';
+  Object.keys(per).sort((a,b)=>a-b).forEach(q=>{const [r,t]=per[q];rows+=`<span class="${r===t?'qg':(r?'qp':'qb')}">${q}: ${r}/${t}</span>`});
+  const w=document.querySelector('textarea.write').value.trim()||'(no answer)';
+  out.innerHTML=`<p class="bigt">${$('student').value.replace(/</g,'&lt;')} • ${right} of ${total} points • ${pct}%</p><p class="per">${rows}</p>
+   <p class="small">Green = right, red = wrong, gray = some parts right. Question ${WQ} is not in the score. Read it here:</p><div class="wbox">${w.replace(/</g,'&lt;')}</div>
+   <button type="button" id="clear">Clear quiz for the next student</button>`;
+  $('clear').addEventListener('click',()=>{const c=$('clear');if(!c.dataset.sure){c.dataset.sure=1;c.textContent='Tap again to erase everything';return}
+    try{localStorage.removeItem(DONE);localStorage.removeItem(KEY)}catch(e){};location.reload()});
+});
+})();
+</script>
+</body>
+</html>
