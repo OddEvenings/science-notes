@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore the Parts of a Flower</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3ea;--ink:#16181c;--muted:#5d636d;--green:#2f9e44;--dark:#1f5130;--line:#cfd8c8;--male:#d9822b;--female:#8e44ad;--hl:#ffd400}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,Arial,sans-serif}
+header{background:var(--dark);color:#fff;padding:14px 20px}
+header h1{font-family:Fredoka,sans-serif;font-weight:600;margin:0;font-size:28px}
+header p{margin:2px 0 0;opacity:.9;font-size:15px}
+main{max-width:1200px;margin:0 auto;padding:16px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:860px){main{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:18px;box-shadow:0 4px 0 #d9e3d3;padding:14px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.tb{border:2px solid var(--dark);background:#fff;color:var(--dark);border-radius:10px;padding:7px 12px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.tb.on{background:var(--dark);color:#fff}
+svg#flower{width:100%;height:auto;display:block;touch-action:manipulation}
+.part{cursor:pointer;transition:filter .15s,opacity .2s}
+.part:hover,.part.hl{filter:drop-shadow(0 0 6px var(--hl)) drop-shadow(0 0 2px #fff) brightness(1.08)}
+svg.focus .part:not(.hl){opacity:.35}
+.lbl{font-family:Fredoka,sans-serif;font-size:19px;font-weight:600;fill:#16181c;paint-order:stroke;stroke:#fff;stroke-width:5px;pointer-events:none;opacity:0;transition:opacity .2s}
+.lline{stroke:#16181c;stroke-width:1.6;pointer-events:none;opacity:0;transition:opacity .2s}
+svg.labels .lbl,svg.labels .lline{opacity:1}
+.hit{fill:transparent;stroke:transparent}
+.info{min-height:250px}
+.info .tag{display:inline-block;border-radius:99px;padding:3px 12px;font-size:13px;font-weight:700;color:#fff;background:var(--green);letter-spacing:.03em}
+.info h2{font-family:Fredoka,sans-serif;font-size:38px;margin:8px 0 2px;color:var(--dark)}
+.info .job{font-size:21px;line-height:1.45;margin:6px 0 10px}
+.info .job b{color:var(--dark)}
+.info .tip{background:#fff7d6;border-left:6px solid var(--hl);border-radius:8px;padding:10px 12px;font-size:16px}
+.info .start{color:var(--muted);font-size:18px}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.chip{border:2px solid var(--line);background:#f7faf5;border-radius:12px;padding:8px 10px;font:inherit;font-size:15px;font-weight:600;text-align:left;cursor:pointer;display:flex;align-items:center;gap:8px}
+.chip i{width:14px;height:14px;border-radius:50%;flex:none}
+.chip.hl{border-color:var(--dark);background:#e3f4e8}
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.grp{border-radius:12px;padding:8px 10px;font-size:14px;cursor:pointer;border:2px solid}
+.grp b{font-family:Fredoka,sans-serif;font-size:17px}
+.grp.m{border-color:var(--male);background:#fdf0e3}.grp.m b{color:var(--male)}
+.grp.f{border-color:var(--female);background:#f4eafa}.grp.f b{color:var(--female)}
+.game{margin-top:14px;border-top:2px dashed var(--line);padding-top:12px}
+.game h3{font-family:Fredoka,sans-serif;margin:0 0 6px;color:var(--dark)}
+.ask{font-size:20px;font-weight:600;min-height:30px}
+.fb{font-weight:700;min-height:24px}
+.fb.ok{color:#1d7a3e}.fb.no{color:#b3261e}
+.score{color:var(--muted);font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:6px 0 18px}
+</style>
+</head>
+<body>
+<header><h1>&#127800; Explore the Parts of a Flower</h1><p>Hover over (or tap) any part of the flower to learn its name and its job.</p></header>
+<main>
+<section class="panel">
+  <div class="toolbar">
+    <button class="tb" id="lblBtn" type="button">Show all labels</button>
+    <button class="tb" id="gameBtn" type="button">Play: Find the part</button>
+  </div>
+  <svg id="flower" viewBox="0 0 600 640" role="img" aria-label="Cut-away diagram of a flower">
+    <defs>
+      <radialGradient id="pet" cx="50%" cy="90%" r="90%"><stop offset="0" stop-color="#ffd1e3"/><stop offset="1" stop-color="#f06292"/></radialGradient>
+      <radialGradient id="petB" cx="50%" cy="90%" r="90%"><stop offset="0" stop-color="#f8bbd0"/><stop offset="1" stop-color="#d94a7f"/></radialGradient>
+      <linearGradient id="ova" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c5e1a5"/><stop offset="1" stop-color="#7cb342"/></linearGradient>
+      <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#f9c74f"/><circle cx="4" cy="4" r="1.6" fill="#e09f1f"/></pattern>
+    </defs>
+    <rect width="600" height="640" fill="#f3f9ff"/>
+    <rect y="600" width="600" height="40" fill="#cfe8c4"/>
+    <!-- stem (not a flower part, just context) -->
+    <path d="M300 640V470" stroke="#4e9a3f" stroke-width="26" stroke-linecap="round"/>
+    <path d="M300 560c-40-30-90-30-120-10 30 25 85 30 120 10z" fill="#5fae4b"/>
+    <path d="M300 590c40-30 90-30 120-10-30 25-85 30-120 10z" fill="#5fae4b"/>
+    <!-- back petal -->
+    <g class="part" data-p="petal"><path d="M300 420C250 330 245 200 300 130c55 70 50 200 0 290z" fill="url(#petB)"/></g>
+    <!-- side petals (cut-away) -->
+    <g class="part" data-p="petal">
+      <path d="M292 440C200 440 90 360 70 230c110 10 190 90 222 210z" fill="url(#pet)"/>
+      <path d="M308 440c92 0 202-80 222-210-110 10-190 90-222 210z" fill="url(#pet)"/>
+    </g>
+    <!-- sepals -->
+    <g class="part" data-p="sepal">
+      <path d="M300 470c-30 0-75-10-100-40 35-15 80-5 100 30z" fill="#3f8f3a"/>
+      <path d="M300 470c30 0 75-10 100-40-35-15-80-5-100 30z" fill="#3f8f3a"/>
+      <path d="M270 478c10 8 50 8 60 0l-6-22h-48z" fill="#4e9a3f"/>
+    </g>
+    <!-- filaments (left / right) -->
+    <g class="part" data-p="filament">
+      <path d="M282 432C250 380 225 320 210 250" stroke="#f3e2a9" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M318 432c32-52 57-112 72-182" stroke="#f3e2a9" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M282 432C250 380 225 320 210 250M318 432c32-52 57-112 72-182" class="hit" stroke-width="26" fill="none"/>
+    </g>
+    <!-- anthers -->
+    <g class="part" data-p="anther">
+      <ellipse cx="208" cy="236" rx="16" ry="26" fill="url(#dots)" stroke="#c98a12" stroke-width="2" transform="rotate(-14 208 236)"/>
+      <ellipse cx="392" cy="236" rx="16" ry="26" fill="url(#dots)" stroke="#c98a12" stroke-width="2" transform="rotate(14 392 236)"/>
+      <g fill="#f9c74f"><circle cx="186" cy="205" r="3"/><circle cx="196" cy="196" r="2.5"/><circle cx="412" cy="204" r="3"/><circle cx="402" cy="195" r="2.5"/></g>
+    </g>
+    <!-- ovary -->
+    <g class="part" data-p="ovary"><path d="M300 462c-38 0-52-28-46-56 6-26 26-38 32-52h28c6 14 26 26 32 52 6 28-8 56-46 56z" fill="url(#ova)" stroke="#558b2f" stroke-width="3"/></g>
+    <!-- ovules -->
+    <g class="part" data-p="ovule"><g fill="#fffde7" stroke="#9e9d24" stroke-width="2"><circle cx="286" cy="420" r="9"/><circle cx="314" cy="420" r="9"/><circle cx="300" cy="398" r="9"/><circle cx="286" cy="442" r="8"/><circle cx="314" cy="442" r="8"/></g></g>
+    <!-- style -->
+    <g class="part" data-p="style">
+      <path d="M300 356V214" stroke="#9ccc65" stroke-width="16" stroke-linecap="round"/>
+      <path d="M300 356V214" class="hit" stroke-width="34"/>
+    </g>
+    <!-- stigma -->
+    <g class="part" data-p="stigma"><path d="M272 212c0-22 56-22 56 0 0 12-12 16-28 16s-28-4-28-16z" fill="#7cb342" stroke="#4d7c1f" stroke-width="2"/><g fill="#e8f5c8"><circle cx="286" cy="206" r="3"/><circle cx="300" cy="202" r="3"/><circle cx="314" cy="206" r="3"/></g></g>
+
+    <!-- labels -->
+    <g>
+      <path class="lline" d="M300 140l100-50"/><text class="lbl" x="402" y="92">petal</text>
+      <path class="lline" d="M208 210l-60-70"/><text class="lbl" x="80" y="135">anther</text>
+      <path class="lline" d="M232 330l-120 30"/><text class="lbl" x="40" y="372">filament</text>
+      <path class="lline" d="M310 214l120-66"/><text class="lbl" x="432" y="150">stigma</text>
+      <path class="lline" d="M308 300l150 20"/><text class="lbl" x="462" y="328">style</text>
+      <path class="lline" d="M336 446l140 44"/><text class="lbl" x="480" y="498">ovary</text>
+      <path class="lline" d="M314 420l150-10"/><text class="lbl" x="468" y="416">ovule</text>
+      <path class="lline" d="M222 440l-100 34"/><text class="lbl" x="62" y="484">sepal</text>
+    </g>
+  </svg>
+</section>
+
+<section class="panel">
+  <div class="info" id="info"><span class="tag">Get started</span><h2>Pick a part!</h2><p class="start">Move your mouse over the flower, or tap a part. You can also tap a name below.</p></div>
+  <div class="list" id="list"></div>
+  <div class="groups">
+    <div class="grp m" data-g="stamen"><b>Stamen</b> = anther + filament.<br>The part that makes pollen.</div>
+    <div class="grp f" data-g="pistil"><b>Pistil</b> = stigma + style + ovary.<br>The part that makes seeds.</div>
+  </div>
+  <div class="game" id="game" hidden>
+    <h3>Find the part!</h3>
+    <div class="ask" id="ask"></div>
+    <div class="fb" id="fb"></div>
+    <div class="score" id="score"></div>
+  </div>
+</section>
+</main>
+<footer>Matches the IXL Grade 4 skill "Identify flower parts and their functions." Grades 3 and 4 science.</footer>
+
+<script>
+const P = {
+ petal:{name:"Petal", tag:"Attracts pollinators", c:"#f06292",
+  job:"Petals are the <b>colorful</b> parts of the flower. Their bright colors and smells <b>attract animals</b> like bees, butterflies, and birds.",
+  tip:"Animals come to the flower for food (nectar) and carry pollen while they are there."},
+ sepal:{name:"Sepal", tag:"Protects the bud", c:"#3f8f3a",
+  job:"Sepals are the small <b>green</b>, leaf-like parts under the petals. They <b>protect the flower</b> while it is still a closed bud.",
+  tip:"Look under a flower: the green parts that hold the petals are the sepals."},
+ anther:{name:"Anther", tag:"Part of the stamen", c:"#e0a81f", g:"stamen",
+  job:"The anther is at the top of the stamen. It <b>makes pollen</b>, the yellow powder flowers need to make seeds.",
+  tip:"When a bee brushes the anther, pollen sticks to its fuzzy body."},
+ filament:{name:"Filament", tag:"Part of the stamen", c:"#d8c27a", g:"stamen",
+  job:"The filament is the thin stalk of the stamen. It <b>holds up the anther</b> so animals and wind can reach the pollen.",
+  tip:"Anther + filament = stamen."},
+ stigma:{name:"Stigma", tag:"Part of the pistil", c:"#7cb342", g:"pistil",
+  job:"The stigma is the <b>sticky</b> top of the pistil. It <b>catches pollen</b> brought by animals or the wind.",
+  tip:"Pollination happens when pollen lands on the stigma."},
+ style:{name:"Style", tag:"Part of the pistil", c:"#9ccc65", g:"pistil",
+  job:"The style is the long tube in the middle of the flower. It <b>connects the stigma to the ovary</b>, so pollen can travel down to the ovules.",
+  tip:"Think of the style like a slide from the stigma down to the ovary."},
+ ovary:{name:"Ovary", tag:"Part of the pistil", c:"#8bc34a", g:"pistil",
+  job:"The ovary is at the bottom of the pistil. It <b>holds the ovules</b>. After pollination, the ovary <b>grows into the fruit</b>.",
+  tip:"An apple or a tomato was once the ovary of a flower!"},
+ ovule:{name:"Ovule", tag:"Inside the ovary", c:"#f0eaa0", g:"pistil",
+  job:"Ovules are the tiny parts inside the ovary. After pollen reaches them, the ovules <b>become seeds</b>.",
+  tip:"Count the seeds in a fruit: each one was an ovule."}
+};
+const ORDER = ["petal","sepal","anther","filament","stigma","style","ovary","ovule"];
+const svg = document.getElementById("flower"), info = document.getElementById("info"), list = document.getElementById("list");
+list.innerHTML = ORDER.map(k=>`<button class="chip" data-p="${k}" type="button"><i style="background:${P[k].c}"></i>${P[k].name}</button>`).join("");
+let game = false, locked = null;
+
+function hl(keys){
+  document.querySelectorAll(".part,.chip").forEach(e=>e.classList.toggle("hl", keys.includes(e.dataset.p)));
+  svg.classList.toggle("focus", keys.length>0);
+}
+function show(k){
+  const p = P[k];
+  info.innerHTML = `<span class="tag" style="background:${p.g==="stamen"?"var(--male)":p.g==="pistil"?"var(--female)":"var(--green)"}">${p.tag}</span>
+    <h2>${p.name}</h2><p class="job">${p.job}</p><div class="tip">&#128161; ${p.tip}</div>`;
+}
+function showGroup(g){
+  const ks = ORDER.filter(k=>P[k].g===g && k!=="ovule");
+  hl(g==="pistil"?ks.concat("ovule"):ks);
+  info.innerHTML = g==="stamen"
+   ? `<span class="tag" style="background:var(--male)">Pollen maker</span><h2>Stamen</h2><p class="job">The stamen is made of the <b>anther</b> and the <b>filament</b>. Its job is to <b>make pollen</b>.</p><div class="tip">&#128161; Most flowers have several stamens around the pistil.</div>`
+   : `<span class="tag" style="background:var(--female)">Seed maker</span><h2>Pistil</h2><p class="job">The pistil is made of the <b>stigma</b>, the <b>style</b>, and the <b>ovary</b>. Its job is to <b>make seeds</b>.</p><div class="tip">&#128161; The pistil is in the very center of the flower.</div>`;
+}
+function enter(k){ if(game) return hl([k]); hl([k]); show(k); }
+function leave(){ if(locked){ enter(locked); return; } hl([]); }
+
+document.querySelectorAll(".part").forEach(e=>{
+  e.addEventListener("mouseenter",()=>enter(e.dataset.p));
+  e.addEventListener("mouseleave",leave);
+  e.addEventListener("click",ev=>{ ev.stopPropagation(); if(game) return check(e.dataset.p); locked=e.dataset.p; enter(locked); });
+});
+list.querySelectorAll(".chip").forEach(c=>{
+  c.addEventListener("mouseenter",()=>{ if(!game) enter(c.dataset.p); });
+  c.addEventListener("mouseleave",()=>{ if(!game) leave(); });
+  c.addEventListener("click",()=>{ if(game) return; locked=c.dataset.p; enter(locked); });
+});
+document.querySelectorAll(".grp").forEach(g=>{
+  g.addEventListener("mouseenter",()=>{ if(!game) showGroup(g.dataset.g); });
+  g.addEventListener("mouseleave",()=>{ if(!game){ locked=null; hl([]); } });
+  g.addEventListener("click",()=>{ if(!game){ locked=null; showGroup(g.dataset.g); } });
+});
+svg.addEventListener("click",()=>{ if(!game){ locked=null; hl([]); } });
+
+const lblBtn = document.getElementById("lblBtn");
+lblBtn.onclick = ()=>{ const on = svg.classList.toggle("labels"); lblBtn.classList.toggle("on",on); lblBtn.textContent = on?"Hide labels":"Show all labels"; };
+
+// Find-the-part game: the job is shown, students click the matching part
+const gameBtn = document.getElementById("gameBtn"), gbox = document.getElementById("game");
+let queue = [], cur = null, right = 0, tries = 0;
+const CLUES = {
+ petal:"I am colorful and I attract bees and butterflies.",
+ sepal:"I am green and I protected the flower when it was a bud.",
+ anther:"I make the pollen.",
+ filament:"I am a thin stalk that holds up the anther.",
+ stigma:"I am sticky and I catch pollen.",
+ style:"I am a tube that connects the stigma to the ovary.",
+ ovary:"I hold the ovules and I grow into the fruit.",
+ ovule:"I am tiny, I am inside the ovary, and I become a seed."
+};
+function nextQ(){
+  if(!queue.length){ document.getElementById("ask").textContent = `All done! You found ${right} of 8 on the first try.`; cur=null; return; }
+  cur = queue.pop(); tries = 0;
+  document.getElementById("ask").textContent = "Who am I? " + CLUES[cur];
+  document.getElementById("score").textContent = `Part ${8-queue.length} of 8  |  First-try score: ${right}`;
+}
+function check(k){
+  if(!cur) return;
+  const fb = document.getElementById("fb");
+  if(k===cur){ if(tries===0) right++; fb.className="fb ok"; fb.textContent="Yes! That's the "+P[k].name.toLowerCase()+"."; hl([k]); setTimeout(()=>{ fb.textContent=""; hl([]); nextQ(); },1100); }
+  else { tries++; fb.className="fb no"; fb.textContent="Not quite, that's the "+P[k].name.toLowerCase()+". Try again!"; }
+}
+gameBtn.onclick = ()=>{
+  game = !game; gbox.hidden = !game; gameBtn.classList.toggle("on",game);
+  gameBtn.textContent = game ? "Stop the game" : "Play: Find the part";
+  locked = null; hl([]);
+  if(game){
+    svg.classList.remove("labels"); lblBtn.classList.remove("on"); lblBtn.textContent="Show all labels";
+    queue = ORDER.slice().sort(()=>Math.random()-.5); right = 0; nextQ();
+    info.innerHTML = `<span class="tag">Game on</span><h2>Find the part!</h2><p class="start">Read the clue below, then click that part of the flower.</p>`;
+  } else {
+    info.innerHTML = `<span class="tag">Get started</span><h2>Pick a part!</h2><p class="start">Move your mouse over the flower, or tap a part.</p>`;
+  }
+};
+</script>
+</body>
+</html>
