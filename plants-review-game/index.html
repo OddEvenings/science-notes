@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plant Review Showdown: Week 18</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3ea;--ink:#16181c;--muted:#5d636d;--green:#2f9e44;--dark:#1f5130;--tile:#2f7d45;--used:#c9d4c4;--gold:#f6c343;--bad:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,Arial,sans-serif;min-height:100vh}
+button{font-family:inherit;cursor:pointer}
+header{background:var(--dark);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header h1{font-family:Fredoka,sans-serif;font-weight:600;font-size:28px;margin:0;flex:1;min-width:220px}
+header h1 span{color:var(--gold)}
+.hbtn{background:rgba(255,255,255,.14);color:#fff;border:2px solid rgba(255,255,255,.4);border-radius:10px;padding:7px 12px;font-size:14px;font-weight:600}
+main{max-width:1200px;margin:0 auto;padding:16px}
+.teams{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.team{flex:1;min-width:150px;background:#fff;border-radius:16px;padding:10px 14px;border:4px solid var(--c);display:flex;align-items:center;gap:10px;box-shadow:0 4px 0 rgba(0,0,0,.06)}
+.team input{flex:1;min-width:0;font:inherit;font-family:Fredoka,sans-serif;font-size:20px;font-weight:600;border:none;background:none;color:var(--c)}
+.team .pts{font-family:Fredoka,sans-serif;font-size:34px;font-weight:700;color:var(--ink);min-width:64px;text-align:right}
+.team .adj{display:flex;flex-direction:column;gap:2px}
+.team .adj button{border:none;background:#eef1ec;border-radius:6px;font-size:12px;font-weight:700;padding:1px 7px}
+.team.lead{box-shadow:0 0 0 4px var(--gold)}
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.cat{background:var(--dark);color:#fff;border-radius:14px;padding:10px 6px;text-align:center;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:96px}
+.cat svg{width:40px;height:40px}
+.tile{background:var(--tile);color:var(--gold);border:none;border-radius:14px;font-family:Fredoka,sans-serif;font-size:38px;font-weight:700;min-height:86px;box-shadow:0 5px 0 #1d5a30;transition:transform .1s}
+.tile:hover{transform:translateY(-2px)}
+.tile.used{background:var(--used);color:transparent;box-shadow:none;cursor:default}
+.tile.used::after{content:"✓";color:#7d8c78;font-size:30px}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;flex-wrap:wrap;gap:10px;color:var(--muted);font-size:14px}
+.foot .big{background:var(--gold);color:var(--ink);border:none;border-radius:12px;padding:10px 18px;font-weight:700;font-size:16px}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(14,30,20,.78);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.modal.show{display:flex}
+.card{background:#fff;border-radius:22px;max-width:900px;width:100%;padding:26px 30px;text-align:center;animation:pop .25s ease;max-height:94vh;overflow:auto}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.card .meta{font-family:Fredoka,sans-serif;font-weight:600;color:var(--green);font-size:20px}
+.card .q{font-size:32px;font-weight:600;line-height:1.35;margin:14px 0 18px}
+.card .ans{display:none;background:#e3f4e8;border:3px solid var(--green);border-radius:14px;padding:12px 16px;font-size:24px;font-weight:600;color:var(--dark);margin-bottom:16px}
+.card .ans.show{display:block}
+.timer{font-family:Fredoka,sans-serif;font-size:26px;font-weight:700;color:var(--muted);margin-bottom:10px}
+.timer.low{color:var(--bad)}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.btn{border:none;border-radius:12px;padding:12px 20px;font-size:18px;font-weight:700;min-height:52px}
+.btn.main{background:var(--dark);color:#fff}
+.btn.ghost{background:#eef1ec;color:var(--ink)}
+.btn.team{background:var(--c);color:#fff}
+.award{display:none}.award.show{display:block}
+.award p{margin:4px 0 6px;font-weight:600;color:var(--muted)}
+.win h2{font-family:Fredoka,sans-serif;font-size:46px;margin:6px 0;color:var(--dark)}
+.win .trophy{font-size:80px;line-height:1}
+@media (max-width:700px){
+ .board{gap:6px}.cat{font-size:12px;min-height:74px;padding:6px 2px}.cat svg{width:26px;height:26px}
+ .tile{font-size:22px;min-height:58px;border-radius:10px}
+ .card{padding:18px}.card .q{font-size:22px}.card .ans{font-size:18px}
+ header h1{font-size:22px}.team .pts{font-size:26px}.team{min-width:100%}.cat span{overflow-wrap:anywhere}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>&#127793; Plant Review <span>Showdown</span></h1>
+  <button class="hbtn" id="teamsBtn" type="button">Teams: 2</button>
+  <button class="hbtn" id="resetBtn" type="button">New game</button>
+</header>
+<main>
+  <div class="teams" id="teams"></div>
+  <div class="board" id="board"></div>
+  <div class="foot">
+    <span>Pick a category and points. Teams take turns. Tap a score to fix it with + or -.</span>
+    <button class="big" id="winBtn" type="button">&#127942; Show the winner</button>
+  </div>
+</main>
+
+<div class="modal" id="modal"><div class="card" id="card"></div></div>
+
+<script>
+const ICON = {
+ flower:`<svg viewBox="0 0 40 40"><g fill="#f28ab2"><circle cx="20" cy="11" r="7"/><circle cx="29" cy="18" r="7"/><circle cx="26" cy="28" r="7"/><circle cx="14" cy="28" r="7"/><circle cx="11" cy="18" r="7"/></g><circle cx="20" cy="20" r="6" fill="#f6c343"/></svg>`,
+ bee:`<svg viewBox="0 0 40 40"><ellipse cx="13" cy="13" rx="7" ry="5" fill="#cfe9ff"/><ellipse cx="25" cy="12" rx="7" ry="5" fill="#cfe9ff"/><ellipse cx="20" cy="24" rx="11" ry="8" fill="#f6c343"/><path d="M16 17v14M22 16v15" stroke="#222" stroke-width="3"/><circle cx="30" cy="23" r="3" fill="#222"/></svg>`,
+ apple:`<svg viewBox="0 0 40 40"><path d="M20 12c-6-4-15-1-15 10 0 9 7 15 11 15 2 0 3-1 4-1s2 1 4 1c4 0 11-6 11-15 0-11-9-14-15-10z" fill="#e5484d"/><path d="M20 12c0-4 2-7 5-8" stroke="#6b4226" stroke-width="2.5" fill="none"/><ellipse cx="17" cy="24" rx="2" ry="3" fill="#6b4226"/><ellipse cx="23" cy="24" rx="2" ry="3" fill="#6b4226"/></svg>`,
+ wind:`<svg viewBox="0 0 40 40"><path d="M20 36V18" stroke="#9ad18b" stroke-width="2.5"/><g stroke="#fff" stroke-width="1.6"><path d="M20 18l-9-9M20 18l9-9M20 18V5M20 18l-12 0M20 18l12 0"/></g><g fill="#fff"><circle cx="11" cy="9" r="2"/><circle cx="29" cy="9" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="8" cy="18" r="2"/><circle cx="32" cy="18" r="2"/></g></svg>`,
+ sprout:`<svg viewBox="0 0 40 40"><rect x="4" y="30" width="32" height="7" rx="3" fill="#8a5a33"/><path d="M20 31V16" stroke="#5fbf5a" stroke-width="3"/><path d="M20 20c-2-6-8-8-12-7 1 5 6 8 12 7zM20 17c2-6 8-8 12-7-1 5-6 8-12 7z" fill="#5fbf5a"/></svg>`
+};
+const CATS = [
+ {name:"Flower Parts", icon:"flower", qs:[
+  ["Which colorful part of a flower attracts bees and butterflies?","The petals"],
+  ["What are the small green parts under the flower that protected it when it was a bud?","The sepals"],
+  ["Which part of the flower makes pollen?","The stamen (pollen is on the anther at its top)"],
+  ["What is the sticky top of the pistil that catches pollen?","The stigma"],
+  ["Which part at the bottom of the pistil holds the seeds and grows into the fruit?","The ovary"]]},
+ {name:"Pollination", icon:"bee", qs:[
+  ["What is pollination?","Moving pollen from the stamen to the pistil (stigma) of a flower"],
+  ["Name TWO animals that carry pollen from flower to flower.","Any two: bees, butterflies, hummingbirds, moths, bats, beetles"],
+  ["Besides animals, what else can carry pollen?","The wind (and sometimes water)"],
+  ["Why do bees visit flowers? How does pollen get on them?","They come for food (nectar). Pollen sticks to their fuzzy bodies and rubs off on the next flower."],
+  ["What happens in the flower AFTER it is pollinated?","Seeds start to form, and the ovary grows into a fruit. The petals fall off."]]},
+ {name:"Fruit & Seeds", icon:"apple", qs:[
+  ["What grows inside a fruit?","Seeds"],
+  ["Which part of the flower becomes the fruit?","The ovary"],
+  ["What are TWO jobs of a fruit?","It protects the seeds, and it helps the seeds get spread (animals eat it)."],
+  ["True or false: a tomato is a fruit. Why?","True! It grew from a flower and has seeds inside."],
+  ["A seed needs three things to germinate. What are they?","Water, air, and warmth"]]},
+ {name:"Seed Dispersal", icon:"wind", qs:[
+  ["What does seed dispersal mean?","Seeds being spread away from the parent plant"],
+  ["How does a dandelion spread its seeds?","By the wind: its seeds have fluffy parachutes"],
+  ["A bird eats a berry and flies away. How does this spread the seeds?","The seeds pass through the bird and are dropped in a new place."],
+  ["Burrs have hooks that stick to fur and socks. What carries them?","Animals (and people): they hitchhike!"],
+  ["Why is it good for seeds to travel far from the parent plant?","So the new plants don't have to share sunlight, water, and space with the parent plant"]]},
+ {name:"Growth Stages", icon:"sprout", qs:[
+  ["What is the first stage of a plant's life cycle?","The seed"],
+  ["What do we call it when a seed starts to grow?","Germination"],
+  ["What is a young plant with its first leaves called?","A seedling"],
+  ["Put these in order: adult plant, seed, seedling, germination.","Seed, germination, seedling, adult plant"],
+  ["How does the life cycle start over again?","The adult plant flowers, gets pollinated, makes fruit with seeds, and the seeds are spread and grow into new plants."]]}
+];
+const COLORS = ["#2f6fdb","#d9622b","#8e44ad","#c2185b"];
+const KEY = "plant-showdown-v1";
+let S;
+function fresh(n){ return {n:n||2, names:["Team 1","Team 2","Team 3","Team 4"], score:[0,0,0,0], used:{}}; }
+function load(){ try{ S = JSON.parse(localStorage.getItem(KEY)) || fresh(); }catch(e){ S = fresh(); } }
+function save(){ localStorage.setItem(KEY, JSON.stringify(S)); }
+const $ = id => document.getElementById(id);
+
+function drawTeams(){
+  const max = Math.max(...S.score.slice(0,S.n));
+  $("teams").innerHTML = Array.from({length:S.n},(_,i)=>`<div class="team${S.score[i]===max&&max>0?" lead":""}" style="--c:${COLORS[i]}">
+    <input value="${S.names[i].replace(/"/g,"&quot;")}" data-i="${i}" aria-label="Team ${i+1} name">
+    <div class="pts">${S.score[i]}</div>
+    <div class="adj"><button type="button" data-a="${i}" data-d="100">+</button><button type="button" data-a="${i}" data-d="-100">-</button></div></div>`).join("");
+  $("teams").querySelectorAll("input").forEach(inp=>inp.onchange=()=>{S.names[+inp.dataset.i]=inp.value.trim()||("Team "+(+inp.dataset.i+1));save();});
+  $("teams").querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{S.score[+b.dataset.a]+= +b.dataset.d;save();drawTeams();});
+  $("teamsBtn").textContent = "Teams: " + S.n;
+}
+function drawBoard(){
+  let h = CATS.map(c=>`<div class="cat">${ICON[c.icon]}<span>${c.name}</span></div>`).join("");
+  for(let r=0;r<5;r++) for(let c=0;c<5;c++){
+    const id=c+"-"+r, used=S.used[id];
+    h += `<button class="tile${used?" used":""}" type="button" data-id="${id}" ${used?"disabled":""} aria-label="${CATS[c].name} for ${(r+1)*100}">${(r+1)*100}</button>`;
+  }
+  $("board").innerHTML = h;
+  $("board").querySelectorAll(".tile:not(.used)").forEach(t=>t.onclick=()=>openQ(t.dataset.id));
+}
+let tmr;
+function openQ(id){
+  const [c,r]=id.split("-").map(Number), pts=(r+1)*100, [q,a]=CATS[c].qs[r];
+  $("card").innerHTML = `<div class="meta">${CATS[c].name} &middot; ${pts}</div>
+    <div class="q">${q}</div>
+    <div class="timer" id="tm">30</div>
+    <div class="ans" id="ans">${a}</div>
+    <div class="row" id="ctl"><button class="btn main" id="show" type="button">Show answer</button><button class="btn ghost" id="tstop" type="button">Stop timer</button></div>
+    <div class="award" id="award"><p>Who got it right?</p><div class="row">
+      ${Array.from({length:S.n},(_,i)=>`<button class="btn team" style="--c:${COLORS[i]}" data-t="${i}" type="button">${S.names[i]} +${pts}</button>`).join("")}
+      <button class="btn ghost" data-t="-1" type="button">No one</button></div></div>`;
+  $("modal").classList.add("show");
+  let left=30; clearInterval(tmr);
+  tmr=setInterval(()=>{left--; const t=$("tm"); if(!t){clearInterval(tmr);return;} t.textContent=left>0?left:"Time's up!"; t.classList.toggle("low",left<=5); if(left<=0)clearInterval(tmr);},1000);
+  $("tstop").onclick=()=>{clearInterval(tmr);$("tm").textContent="Timer stopped";};
+  $("show").onclick=()=>{clearInterval(tmr);$("ans").classList.add("show");$("award").classList.add("show");$("ctl").style.display="none";};
+  $("award").querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{
+    const t=+b.dataset.t; if(t>=0)S.score[t]+=pts; S.used[id]=1; save(); closeQ(); drawTeams(); drawBoard();
+    if(Object.keys(S.used).length===25) showWin();
+  });
+}
+function closeQ(){ clearInterval(tmr); $("modal").classList.remove("show"); }
+$("modal").onclick=e=>{ if(e.target.id==="modal"&&!$("award")?.classList.contains("show")) closeQ(); };
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&$("modal").classList.contains("show")&&!$("award")?.classList.contains("show")) closeQ(); });
+function showWin(){
+  const sc=S.score.slice(0,S.n), max=Math.max(...sc), w=sc.map((s,i)=>s===max?S.names[i]:null).filter(Boolean);
+  $("card").innerHTML=`<div class="win"><div class="trophy">&#127942;</div><h2>${w.length>1?"It's a tie!":w[0]+" wins!"}</h2>
+    <p style="font-size:20px">${w.length>1?w.join(" and ")+" both have "+max+" points.":"With "+max+" points. Great job, plant scientists!"}</p>
+    <div class="row">${sc.map((s,i)=>`<span class="btn team" style="--c:${COLORS[i]};cursor:default">${S.names[i]}: ${s}</span>`).join("")}</div>
+    <div class="row" style="margin-top:16px"><button class="btn ghost" id="cl" type="button">Back to the board</button></div></div>`;
+  $("modal").classList.add("show"); $("cl").onclick=closeQ;
+}
+$("winBtn").onclick=showWin;
+$("teamsBtn").onclick=()=>{ S.n = S.n>=4?2:S.n+1; save(); drawTeams(); };
+$("resetBtn").onclick=()=>{ if(confirmReset()){ const n=S.n, names=S.names; S=fresh(n); S.names=names; save(); drawTeams(); drawBoard(); } };
+function confirmReset(){
+  const b=$("resetBtn");
+  if(b.dataset.armed){ delete b.dataset.armed; b.textContent="New game"; return true; }
+  b.dataset.armed=1; b.textContent="Tap again to clear scores"; setTimeout(()=>{delete b.dataset.armed;b.textContent="New game";},3000); return false;
+}
+load(); drawTeams(); drawBoard();
+</script>
+</body>
+</html>
